@@ -30,11 +30,11 @@
     { id: "bot-telegram", img: "service-bot-telegram.webp", alt: "Affiche du service : mettez votre site à jour depuis Telegram, 15 000 F CFA", fond: "#12263F",
       nom: ["Mise en place de votre bot Telegram", "Telegram bot setup for your site"], type: ["Service · Bot Telegram", "Service · Telegram bot"], prix: ["15 000 FCFA · mise en place", "15,000 FCFA · setup"] },
     { id: "garde-la-flamme", img: "garde-la-flamme.webp", alt: "Affiche du guide Garde la flamme, même à distance",
-      nom: ["Garde la flamme, même à distance", "Keep the flame alive, even from afar"], type: ["Guide PDF", "PDF guide"], prix: ["4 900 FCFA · paiement sur Chariow", "4,900 FCFA · payment on Chariow"] },
+      nom: ["Garde la flamme, même à distance", "Keep the flame alive, even from afar"], type: ["Guide PDF", "PDF guide"], prix: ["3 000 FCFA · paiement sur Chariow", "3,000 FCFA · payment on Chariow"] },
     { id: "formation-solimi", img: "solimi-affiche.webp", alt: "Affiche Solimi : votre carte prépayée est enfin disponible", fond: "#0a6bb3",
       nom: ["Savoir utiliser la carte Solimi", "How to use the Solimi card"], type: ["Formation · YouTube et visio", "Training · YouTube and video call"], prix: ["500 FCFA · YouTube ou visio", "500 FCFA · YouTube or video call"] },
-    { id: "formation-alibaba-pinduoduo", img: "formation-alibaba-pinduoduo.webp", alt: "Affiche de la formation Alibaba et Pinduoduo : 10 000 F seulement",
-      nom: ["Commander sur Alibaba et Pinduoduo", "Ordering on Alibaba and Pinduoduo"], type: ["Formation pratique · Alibaba et Pinduoduo", "Hands-on training · Alibaba and Pinduoduo"], prix: ["10 000 FCFA", "10,000 FCFA"] },
+    { id: "formation-alibaba-pinduoduo", img: "formation-alibaba-pinduoduo.webp", alt: "Affiche de la formation Alibaba et Pinduoduo : 8 000 F seulement",
+      nom: ["Commander sur Alibaba et Pinduoduo", "Ordering on Alibaba and Pinduoduo"], type: ["Formation pratique · Alibaba et Pinduoduo", "Hands-on training · Alibaba and Pinduoduo"], prix: ["8 000 FCFA", "8,000 FCFA"] },
     { id: "cgi-lpf", img: "cahier-fiscal.webp", alt: "Cahier fiscal : principales dispositions de la loi de finances 2026", fond: "#12263F",
       nom: ["CGI et LPF du Togo, à jour 2025", "Togo CGI and LPF, updated for 2025"], type: ["Documents PDF · version 2025", "PDF documents · 2025 version"], prix: ["500 FCFA chacun · 1 000 FCFA les deux", "500 FCFA each · 1,000 FCFA for both"] }
   ];
