@@ -216,3 +216,11 @@
     obs.observe(et.closest(".vignette") || et);
   });
 })();
+
+/* menu sur petit écran : la ligne de liens défile ; on amène le lien de la page en cours dans la vue */
+(function(){
+  var nav = document.querySelector(".nav nav"), a = nav && nav.querySelector('a[aria-current="page"]');
+  if(!a || nav.scrollWidth <= nav.clientWidth) return;
+  var r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+  if(r.right > n.right - 28) nav.scrollLeft += r.right - n.right + 40;
+})();
