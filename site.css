@@ -7,6 +7,8 @@
   --or:#F4A83A;         /* ambre */
   --or-clair:#F9C16B;
   --blanc:#FFFFFF;
+  --livre:#2E7D5B;      /* vert « Livré » des sites terminés */
+  --sortie:cubic-bezier(.16,1,.3,1);
   --muted:#55667A;
   --rayon:12px;
 }
@@ -234,6 +236,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .vignette.cahier .cah-image{object-fit:contain;object-position:center}
 .vignette.en-cours{position:relative}
 .vignette.en-cours .sol-badge{bottom:auto;top:12px}
+/* Site livré depuis peu : l'étiquette passe de « En cours » à « Livré ».
+   Le vert monte depuis le bas et recouvre l'ambre pendant que « Livré » arrive :
+   pas de mélange de couleurs. Sans script, l'étiquette affiche directement « Livré ».
+   Les deux libellés sont empilés dans la même case : la largeur ne change pas. */
+.sol-badge.etat{display:inline-grid;overflow:hidden;isolation:isolate;background:var(--or)}
+.etat::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--livre)}
+.etat > span{grid-area:1/1;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.etat-avant{color:var(--encre);opacity:0;transform:translateY(-110%)}
+.etat-apres{color:#fff}
+.etat-coche{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:0}
+.etat--avant::before{transform:translateY(101%)}
+.etat--avant .etat-avant{opacity:1;transform:none}
+.etat--avant .etat-apres{opacity:0;transform:translateY(110%)}
+.etat--avant .etat-coche{stroke-dashoffset:16}
+/* Transitions posées seulement au moment du passage, jamais à l'affichage de la page */
+.etat.pret::before{transition:transform .42s var(--sortie) .1s}
+.etat.pret > .etat-avant{transition:transform .26s cubic-bezier(.4,0,1,1),opacity .2s ease-in}
+.etat.pret > .etat-apres{transition:transform .42s var(--sortie) .16s,opacity .26s ease-out .16s}
+.etat.pret .etat-coche{transition:stroke-dashoffset .32s ease-out .46s}
+@media (prefers-reduced-motion:reduce){
+  .etat::before,.etat--avant::before{transform:none!important}
+  .etat--avant::before{opacity:0}
+  .etat-avant,.etat--avant .etat-apres{transform:none!important}
+  .etat.pret::before{transition:none!important}
+  .etat.pret > .etat-avant{transition:opacity .1s!important}
+  .etat.pret > .etat-apres{transition:opacity .16s .04s!important}
+  .etat-coche,.etat--avant .etat-coche{stroke-dashoffset:0!important}
+}
+
 /* avis clients : trois retours, un filet doré à gauche */
 .temoignages:not(:has(.avis)){display:none}
 .avis-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}

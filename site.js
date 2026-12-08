@@ -185,3 +185,34 @@
 
   setWA(); apply();
 })();
+
+/* Sites livrés : un site terminé depuis moins de 30 jours montre son passage
+   de « En cours » à « Livré » quand sa carte arrive à l'écran, une fois par visite.
+   Étiquette à mettre sur la carte (date de livraison au format AAAA-MM-JJ) :
+   <span class="sol-badge etat" data-livre-le="2026-12-20">
+     <span class="etat-avant" aria-hidden="true" data-fr="En cours" data-en="In progress">En cours</span>
+     <span class="etat-apres"><svg class="etat-coche" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span data-fr="Livré" data-en="Delivered">Livré</span></span>
+   </span>
+   Après 30 jours l'étiquette disparaît, comme sur les autres sites livrés. */
+(function(){
+  var JOUR = 864e5, DUREE = 30 * JOUR, maintenant = Date.now();
+  document.querySelectorAll(".etat[data-livre-le]").forEach(function(et){
+    var livre = Date.parse(et.getAttribute("data-livre-le"));
+    if(isNaN(livre)) return;
+    if(maintenant - livre > DUREE){ et.hidden = true; return; }
+    if(!("IntersectionObserver" in window)) return;
+    et.classList.add("etat--avant");
+    var obs = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(e){
+        if(!e.isIntersecting) return;
+        obs.disconnect();
+        setTimeout(function(){
+          et.classList.add("pret");
+          void et.offsetWidth; /* applique l'état de départ avant de lancer le passage */
+          et.classList.remove("etat--avant");
+        }, 450);
+      });
+    }, { threshold: 0.6 });
+    obs.observe(et.closest(".vignette") || et);
+  });
+})();
