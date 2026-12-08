@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Logo ANTEOR redessiné d'après la photo de profil Facebook (à remplacer par le fichier original) -->
+  <path fill="#1f9a3e" d="M47,0 H58 A42,42 0 0 1 100,42 V53 a5,5 0 0 1 -5,5 H47 a5,5 0 0 1 -5,-5 V5 a5,5 0 0 1 5,-5 Z"/>
+  <path fill="#a8c83c" d="M4,60 H35 a4,4 0 0 1 4,4 V96 a4,4 0 0 1 -4,4 H28 A28,28 0 0 1 0,72 V64 a4,4 0 0 1 4,-4 Z"/>
+</svg>
