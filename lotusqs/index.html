@@ -350,6 +350,26 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   html{scroll-behavior:auto}
   .btn,.choix-carte{transition:none}
 }
+/* tarifs : trois formules */
+.tarifs{background:var(--brume)}
+.tarifs-intro{color:var(--muted);max-width:40em;margin-bottom:28px}
+.tarifs-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.tarifs-grille>*{min-width:0}
+.tarif{position:relative;display:flex;flex-direction:column;background:var(--blanc);border:2px solid var(--lait);border-radius:var(--rayon);padding:28px 24px}
+.tarif-vedette{border-color:var(--or);background:#FFF8EC;box-shadow:0 6px 18px rgba(244,168,58,.3)}
+.tarif .badge{position:absolute;top:-13px;left:20px;background:var(--or);color:var(--encre);font-weight:600;font-size:.8rem;padding:3px 12px;border-radius:99px}
+.tarif h3{margin-bottom:6px}
+.tarif .t-pour{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.tarif .prix{font-size:2.1rem}
+.tarif .t-an{font-size:.92rem;color:var(--muted);margin:6px 0 16px}
+.tarif ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+.tarif li{position:relative;padding-left:22px;margin-bottom:8px;font-size:.95rem}
+.tarif li::before{content:"✓";position:absolute;left:0;color:var(--bleu);font-weight:700}
+.tarif li.non{color:var(--muted)}
+.tarif li.non::before{content:"–";color:var(--muted)}
+.tarif .btn{width:100%;text-align:center}
+.tarifs-note{margin-top:22px;color:var(--muted);font-size:.92rem;max-width:44em}
+@media (max-width:820px){.tarifs-grille{grid-template-columns:1fr;gap:28px}}
 </style>
 </head>
 <body>
@@ -607,6 +627,64 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   </div>
 </section>
 
+<!-- ========== TARIFS ========== -->
+<section class="tarifs" id="tarifs" aria-labelledby="t-tarifs">
+  <div class="wrap">
+    <h2 id="t-tarifs">Les tarifs de Lotus QS</h2>
+    <p class="tarifs-intro">Trois formules, par ordinateur. Le premier mois est gratuit, quelle que soit la formule&nbsp;: vous ne payez que si vous continuez.</p>
+    <div class="tarifs-grille">
+      <div class="tarif tarif-vedette">
+        <span class="badge">1 mois gratuit</span>
+        <h3>Essentiel</h3>
+        <p class="t-pour">Pour une petite quincaillerie tenu par le patron</p>
+        <div class="prix">7&nbsp;500 <small>FCFA par mois</small></div>
+        <p class="t-an">ou 75&nbsp;000&nbsp;FCFA par an, 2 mois offerts</p>
+        <ul>
+          <li>Ventes au mètre, au kilo ou à la pièce</li>
+          <li>Achats, stock, crédits clients et factures PDF</li>
+          <li>Import Excel de vos articles</li>
+          <li>Fonctionne sans internet</li>
+          <li>Copie automatique des données chaque jour</li>
+          <li>Vous l'installez avec la notice</li>
+          <li>Support WhatsApp sous 24&nbsp;h</li>
+          <li class="non">Graphiques et comparaison des fournisseurs</li>
+          <li class="non">Modules</li>
+        </ul>
+        <a class="btn" href="https://wa.me/22891512041?text=Bonjour%2C%20je%20veux%20Lotus%20QS%20en%20formule%20Essentiel%20%287%20500%20F%20par%20mois%2C%201%20mois%20gratuit%29%20pour%20ma%20quincaillerie%20%C3%A0%20...%20%28quartier%29." target="_blank" rel="noopener">Je commence avec Essentiel<span class="sr"> (s'ouvre dans une nouvelle fenêtre)</span></a>
+      </div>
+      <div class="tarif">
+        <h3>Pro</h3>
+        <p class="t-pour">Avec un ou deux vendeurs</p>
+        <div class="prix">15&nbsp;000 <small>FCFA par mois</small></div>
+        <p class="t-an">ou 150&nbsp;000&nbsp;FCFA par an, 2 mois offerts</p>
+        <ul>
+          <li>Tout Essentiel</li>
+          <li>Graphiques des ventes et des marges, comparaison des fournisseurs</li>
+          <li>Installation chez vous, stock de départ saisi avec vous</li>
+          <li>Formation de votre vendeur (15&nbsp;min)</li>
+          <li>Support WhatsApp en quelques heures</li>
+          <li>Modules à 8&nbsp;000&nbsp;FCFA chacun, une seule fois</li>
+        </ul>
+        <a class="btn btn-ligne" href="https://wa.me/22891512041?text=Bonjour%2C%20je%20veux%20Lotus%20QS%20en%20formule%20Pro%20%2815%20000%20F%20par%20mois%29%20%C3%A0%20...%20%28quartier%29." target="_blank" rel="noopener">Je prends Pro<span class="sr"> (s'ouvre dans une nouvelle fenêtre)</span></a>
+      </div>
+      <div class="tarif">
+        <h3>Complet</h3>
+        <p class="t-pour">Pour tout avoir, sans y penser</p>
+        <div class="prix">21&nbsp;000 <small>FCFA par mois</small></div>
+        <p class="t-an">ou 210&nbsp;000&nbsp;FCFA par an, 2 mois offerts</p>
+        <ul>
+          <li>Tout Pro</li>
+          <li>Les trois modules compris&nbsp;: Caisse, Devis et bons de livraison, États financiers</li>
+          <li>Une visite chez vous chaque trimestre pour recompter le stock</li>
+          <li>Réponse dans l'heure en journée</li>
+        </ul>
+        <a class="btn btn-ligne" href="https://wa.me/22891512041?text=Bonjour%2C%20je%20veux%20Lotus%20QS%20en%20formule%20Complet%20%2821%20000%20F%20par%20mois%29%20%C3%A0%20...%20%28quartier%29." target="_blank" rel="noopener">Je prends Complet<span class="sr"> (s'ouvre dans une nouvelle fenêtre)</span></a>
+      </div>
+    </div>
+    <p class="tarifs-note">Vous changez de formule quand vous voulez&nbsp;: je vous envoie une nouvelle clé à coller dans le menu Licence, et vous ne perdez aucune donnée.</p>
+  </div>
+</section>
+
 <section class="offre" aria-labelledby="t-offre">
   <div class="wrap">
     <h2 id="t-offre">Ce que vous avez pour 15&nbsp;000&nbsp;FCFA par mois, ou 150&nbsp;000&nbsp;FCFA par an</h2>
@@ -643,9 +721,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         <a class="btn btn-ligne" href="https://wa.me/22891512041?text=Bonjour%2C%20je%20veux%20Lotus%20QS%20%C3%A0%20l%27ann%C3%A9e%20%28150%20000%20F%29%20pour%20ma%20quincaillerie%20%C3%A0%20...%20%28quartier%29." target="_blank" rel="noopener">Je prends l'année<span class="sr"> (s'ouvre dans une nouvelle fenêtre)</span></a>
         <p class="annuel"><strong>30 jours gratuits</strong> d'abord. Le prix est par ordinateur : un magasin avec deux ordinateurs prend deux licences.</p>
         <p class="annuel"><strong>Modules en option</strong> : Caisse, Devis et bons de livraison, et États financiers, 8&nbsp;000&nbsp;FCFA chacun, une seule fois.</p>
-        <p class="annuel"><strong>Formule Essentiel</strong> : 7&nbsp;500&nbsp;FCFA par mois, ou 75&nbsp;000&nbsp;FCFA par an. Vous installez vous-même avec la notice, support WhatsApp sous 24&nbsp;h. Ventes, achats, stock et crédits clients, sans les graphiques ni les modules.</p>
-        <p class="annuel"><strong>Formule Complet</strong> : 21&nbsp;000&nbsp;FCFA par mois, ou 210&nbsp;000&nbsp;FCFA par an. Les trois modules compris, une visite chez vous chaque trimestre pour recompter le stock, et une réponse dans l'heure.</p>
-        <a class="btn btn-ligne" href="https://wa.me/22891512041?text=Bonjour%2C%20je%20veux%20Lotus%20QS%20en%20formule%20Essentiel%20%287%20500%20F%20par%20mois%29%20pour%20ma%20quincaillerie%20%C3%A0%20...%20%28quartier%29." target="_blank" rel="noopener">Je commence avec Essentiel<span class="sr"> (s'ouvre dans une nouvelle fenêtre)</span></a>
         <p class="note">Gratuit pendant 30 jours. Vous ne payez que si vous continuez.</p>
       </div>
     </div>
