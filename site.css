@@ -55,6 +55,7 @@ header{position:sticky;top:0;z-index:20;padding:12px 0;margin-bottom:calc(-1 * v
 .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
 .kicker{display:block;font-size:.85rem;font-weight:500;color:var(--or-clair);margin-bottom:16px}
 .hero p.lead{font-size:1.08rem;color:#D9E3EF;margin:20px 0 28px;max-width:34em}
+.hero p.hero-prix{display:inline-block;margin:-8px 0 24px;padding:8px 16px;border:1px solid var(--or);border-radius:99px;background:rgba(244,168,58,.16);color:#fff;font-weight:600}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn-ligne{border-color:var(--creme);color:var(--creme)}
 .hero .btn-ligne:hover{background:var(--creme);color:var(--encre)}
