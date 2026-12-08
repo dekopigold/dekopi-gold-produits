@@ -94,6 +94,7 @@ section{padding:64px 0}
 .filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
 .filtres button{min-height:44px;border:1px solid var(--lait);background:var(--blanc);padding:8px 16px;border-radius:8px;font:500 .85rem Poppins;cursor:pointer;color:var(--encre)}
 .filtres button.on{background:var(--encre);color:var(--creme);border-color:var(--encre)}
+@media (max-width:640px){.filtres{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.filtres::-webkit-scrollbar{display:none}.filtres button{flex:none}}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;grid-auto-flow:dense}
 .carte{background:var(--blanc);border-radius:var(--rayon);border:1px solid var(--lait);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s, transform .2s}
 .carte:hover{box-shadow:0 12px 30px rgba(18,38,63,.12);transform:translateY(-3px)}
@@ -114,6 +115,8 @@ a.carte{text-decoration:none;color:inherit}
 .titre-logo img{width:36px;height:36px;border-radius:9px;flex:none}
 .carte .corps .prix{align-self:flex-start;position:relative;background:var(--lait);border-radius:4px 8px 8px 4px;padding:3px 12px 3px 28px;font-size:.88rem;line-height:1.5}
 .carte .corps .prix.prix-an{background:var(--or-clair)}
+#produits .carte .corps > p + .prix{margin-top:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .carte .corps .prix::before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--blanc);box-shadow:inset 0 0 0 1.5px rgba(18,38,63,.35)}
 /* offre la plus récente : pleine largeur, image à gauche */
 .carte-grande{grid-column:1/-1;flex-direction:row}
