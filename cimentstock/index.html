@@ -369,6 +369,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 .tarif{position:relative;display:flex;flex-direction:column;background:var(--blanc);border:2px solid var(--lait);border-radius:var(--rayon);padding:28px 24px}
 .tarif-vedette{border-color:var(--or);background:#FFF8EC;box-shadow:0 6px 18px rgba(244,168,58,.3)}
 .tarif .badge{position:absolute;top:-13px;left:20px;background:var(--or);color:var(--encre);font-weight:600;font-size:.8rem;padding:3px 12px;border-radius:99px}
+.tarif-vedette{transform:translateY(-10px);border-width:3px}
+.tarif .badge-doux{background:var(--creme);color:var(--encre);border:1px solid var(--or)}
+@media (max-width:820px){.tarif-vedette{transform:none}}
 .tarif h3{margin-bottom:6px}
 .tarif .t-pour{color:var(--muted);font-size:.92rem;margin-bottom:14px}
 .tarif .prix{font-size:2.1rem}
@@ -669,8 +672,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     <h2 id="t-tarifs">Les tarifs de WOE CS</h2>
     <p class="tarifs-intro">Trois formules, par ordinateur. Le premier mois est gratuit, quelle que soit la formule&nbsp;: vous ne payez que si vous continuez.</p>
     <div class="tarifs-grille">
-      <div class="tarif tarif-vedette">
-        <span class="badge">1 mois gratuit</span>
+      <div class="tarif">
+        <span class="badge badge-doux">1 mois gratuit</span>
         <h3>Essentiel</h3>
         <p class="t-pour">Pour un petit dépôt tenu par le patron</p>
         <div class="prix">6&nbsp;000 <small>FCFA par mois</small></div>
@@ -685,9 +688,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
           <li class="non">Graphiques et comparaison des fournisseurs</li>
           <li class="non">Modules</li>
         </ul>
-        <a class="btn" href="https://wa.me/22891512041?text=Bonjour%2C%20je%20veux%20WOE%20CS%20en%20formule%20Essentiel%20%286%20000%20F%20par%20mois%2C%201%20mois%20gratuit%29%20pour%20mon%20d%C3%A9p%C3%B4t%20%C3%A0%20...%20%28quartier%29." target="_blank" rel="noopener">Je commence avec Essentiel<span class="sr"> (s'ouvre dans une nouvelle fenêtre)</span></a>
+        <a class="btn btn-ligne" href="https://wa.me/22891512041?text=Bonjour%2C%20je%20veux%20WOE%20CS%20en%20formule%20Essentiel%20%286%20000%20F%20par%20mois%2C%201%20mois%20gratuit%29%20pour%20mon%20d%C3%A9p%C3%B4t%20%C3%A0%20...%20%28quartier%29." target="_blank" rel="noopener">Je commence avec Essentiel<span class="sr"> (s'ouvre dans une nouvelle fenêtre)</span></a>
       </div>
-      <div class="tarif">
+      <div class="tarif tarif-vedette">
+        <span class="badge">Le plus choisi</span>
         <h3>Pro</h3>
         <p class="t-pour">Avec un ou deux vendeurs</p>
         <div class="prix">12&nbsp;000 <small>FCFA par mois</small></div>
@@ -700,7 +704,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
           <li>Support WhatsApp en quelques heures</li>
           <li>Modules à 8&nbsp;000&nbsp;FCFA chacun, une seule fois</li>
         </ul>
-        <a class="btn btn-ligne" href="https://wa.me/22891512041?text=Bonjour%2C%20je%20veux%20WOE%20CS%20en%20formule%20Pro%20%2812%20000%20F%20par%20mois%29%20%C3%A0%20...%20%28quartier%29." target="_blank" rel="noopener">Je prends Pro<span class="sr"> (s'ouvre dans une nouvelle fenêtre)</span></a>
+        <a class="btn" href="https://wa.me/22891512041?text=Bonjour%2C%20je%20veux%20WOE%20CS%20en%20formule%20Pro%20%2812%20000%20F%20par%20mois%29%20%C3%A0%20...%20%28quartier%29." target="_blank" rel="noopener">Je prends Pro<span class="sr"> (s'ouvre dans une nouvelle fenêtre)</span></a>
       </div>
       <div class="tarif">
         <h3>Complet</h3>
