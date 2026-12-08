@@ -11,7 +11,7 @@
   --rayon:12px;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-family:Poppins,system-ui,sans-serif;background:var(--creme);color:var(--encre);line-height:1.6;font-size:16px}
 img,svg{max-width:100%;display:block}
 a{color:inherit}
@@ -22,16 +22,22 @@ h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}
 h3{font-size:1.25rem}
 
 /* entête */
-header{position:sticky;top:0;z-index:20;background:rgba(245,243,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--lait)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+/* En-tête flottant : une barre arrondie posée au-dessus de la page.
+   --tete = hauteur réservée par l'en-tête au-dessus du haut de page sombre. */
+:root{--tete:88px}
+header{position:sticky;top:0;z-index:20;padding:12px 0;margin-bottom:calc(-1 * var(--tete));pointer-events:none}
+.nav{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px;padding:0 10px 0 14px;
+  background:rgba(255,253,249,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--lait);border-radius:16px;
+  box-shadow:0 1px 2px rgba(18,38,63,.06),0 10px 28px rgba(18,38,63,.12)}
+.nav nav{flex:1;display:flex;justify-content:center}
 .logo{min-height:44px;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.02em}
 .logo img{width:40px;height:40px;border-radius:50%;background:#fff}
 .nav ul{display:flex;gap:22px;list-style:none;padding:0;font-size:.92rem}
 .nav ul a{display:inline-block;text-decoration:none;color:var(--muted);padding:11px 0}
 .nav ul a[aria-current="page"]{color:var(--encre);font-weight:500;background:linear-gradient(var(--or),var(--or)) 0 calc(100% - 9px)/100% 2px no-repeat}
 .nav ul a:hover{color:var(--violet)}
-.lang{min-width:44px;min-height:44px;border:1px solid var(--encre);background:none;border-radius:8px;padding:5px 12px;font:500 .8rem Poppins;cursor:pointer;color:var(--encre)}
-.lang:hover{background:var(--encre);color:var(--creme)}
+.lang{min-width:48px;min-height:44px;border:1px solid var(--encre);background:var(--encre);border-radius:10px;padding:5px 14px;font:600 .8rem Poppins;cursor:pointer;color:var(--creme);transition:background-color .16s}
+.lang:hover{background:var(--violet);border-color:var(--violet)}
 
 /* boutons */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid transparent;transition:transform .15s, background .15s}
@@ -42,7 +48,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(245,243,238,.92);backdro
 .btn-ligne:hover{background:var(--encre);color:var(--creme)}
 
 /* hero : violet uni (la couleur de la marque), titre à gauche, trois vrais écrans à droite */
-.hero{background:var(--encre);color:var(--creme);padding:56px 0 64px}
+.hero{background:var(--encre);color:var(--creme);padding:calc(56px + var(--tete)) 0 64px}
 .hero h1{color:#fff;font-size:clamp(1.9rem,4.2vw,2.8rem)}
 .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
 .kicker{display:block;font-size:.85rem;font-weight:500;color:var(--or-clair);margin-bottom:16px}
@@ -189,11 +195,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .besoin-grid{grid-template-columns:1fr;gap:24px}
   .form{padding:20px}
   .form .duo{grid-template-columns:1fr}
-  .nav{height:auto;flex-wrap:wrap;padding:6px 0 0;row-gap:0}
-  .nav nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+  :root{--tete:132px}
+  .nav{height:auto;flex-wrap:wrap;padding:8px 8px 0 12px;row-gap:0}
+  .nav nav{order:3;flex:0 0 100%;width:100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--lait);margin-top:8px}
   .nav nav::-webkit-scrollbar{display:none}
   .nav ul{gap:20px;white-space:nowrap;padding-bottom:0}
-  .hero{padding:36px 0 44px}
+  .hero{padding:calc(36px + var(--tete)) 0 44px}
   .preuves{padding:28px 0}
   .carte-grande{flex-direction:column}
   .carte-grande .vignette.photo{flex:none;width:100%}
@@ -299,7 +306,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 /* pages intérieures */
 [id]{scroll-margin-top:96px}
-.page-tete{background:var(--encre);color:var(--creme);padding:44px 0 40px}
+.page-tete{background:var(--encre);color:var(--creme);padding:calc(44px + var(--tete)) 0 40px}
 .page-tete h1{color:#fff;font-size:clamp(1.9rem,4.5vw,2.8rem)}
 .page-tete p{color:#D9E3EF;margin-top:10px;max-width:40em}
 .suite{margin-top:28px;text-align:center}
