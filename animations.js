@@ -1,6 +1,6 @@
-/* Animations de la page Produits (styles dans produits-anim.css).
+/* Animations communes à toutes les pages du site (styles dans animations.css).
    - Partout : menu collant qui s'affine, menu déroulant des catégories, bouton « haut de page »,
-     apparition des cartes au changement de filtre.
+     apparition des cartes au changement de filtre, boutons qui s'enfoncent à l'appui (CSS).
    - Seulement avec une souris (pas sur téléphone ni tablette) : bouton magnétique, lumière qui suit
      la souris, carte inclinée, curseur personnalisé.
    - Rien qui bouge quand la personne a demandé moins de mouvement (classe « anim » posée par anim-tete.js). */
@@ -8,9 +8,29 @@
   var racine = document.documentElement;
   var mouvement = racine.classList.contains("anim");
   var souris = mouvement && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var doux = mouvement ? "smooth" : "auto";
 
-  /* 5. Menu collant + 10. bouton « haut de page » : un seul écouteur de défilement, calculé une fois par image */
-  var haut = document.getElementById("haut");
+  /* 10. Bouton « haut de page » : il remplace le coin du bouton WhatsApp quand celui-ci n'est pas affiché */
+  var haut = document.getElementById("remonter");
+  if(haut){
+    var wa = document.querySelector(".wa"), barre = document.querySelector(".barre-bas");
+    function placer(){
+      /* WOE CS et Lotus QS : sur téléphone, une barre WhatsApp est collée en bas ; le bouton se pose au-dessus */
+      var hBarre = barre && getComputedStyle(barre).display !== "none" ? barre.offsetHeight : 0;
+      haut.style.bottom = hBarre ? (hBarre + 16) + "px" : "";
+      haut.classList.toggle("seul", !hBarre && (!wa || getComputedStyle(wa).display === "none"));
+    }
+    placer();
+    window.addEventListener("resize", placer);
+    haut.addEventListener("click", function(e){
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: doux });
+      var logo = document.querySelector(".logo");
+      if(logo) logo.focus({ preventScroll: true });
+    });
+  }
+
+  /* 5. Menu collant + 10. : un seul écouteur de défilement, calculé une fois par image */
   var attente = false;
   function surDefilement(){
     attente = false;
@@ -23,15 +43,16 @@
   }, { passive: true });
   surDefilement();
 
-  /* 9. Défilement doux : le CSS le fait déjà (scroll-behavior) ; le bouton remonte sans laisser « #top » dans l'adresse */
-  if(haut) haut.addEventListener("click", function(e){
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: mouvement ? "smooth" : "auto" });
-    var logo = document.querySelector(".logo");
-    if(logo) logo.focus({ preventScroll: true });
-  });
-
-  /* 7. Menu déroulant : clic sur la flèche, Échap pour fermer ; un choix applique le filtre de la catégorie */
+  /* 7. Menu déroulant : clic sur la flèche, Échap pour fermer.
+        Un choix mène à produits.html#cat-… ; sur la page Produits, il applique directement le filtre. */
+  function filtrer(cat){
+    var f = document.querySelector('.filtres button[data-f="' + cat + '"]');
+    var zone = document.getElementById("produits");
+    if(!f || !zone) return false;
+    f.click();
+    zone.scrollIntoView({ behavior: doux });
+    return true;
+  }
   var deroule = document.querySelector(".deroule");
   if(deroule){
     var btn = deroule.querySelector(".deroule-btn");
@@ -45,23 +66,25 @@
     deroule.addEventListener("keydown", function(e){ if(e.key === "Escape"){ fermer(); btn.focus(); } });
     deroule.querySelectorAll("[data-cat]").forEach(function(a){
       a.addEventListener("click", function(e){
-        var f = document.querySelector('.filtres button[data-f="' + a.getAttribute("data-cat") + '"]');
-        if(!f) return;
+        if(!filtrer(a.getAttribute("data-cat"))) return; /* autre page : le lien s'ouvre normalement */
         e.preventDefault();
-        f.click();
         fermer();
         if(document.activeElement) document.activeElement.blur();
-        document.getElementById("produits").scrollIntoView({ behavior: mouvement ? "smooth" : "auto" });
+        history.replaceState(null, "", "#cat-" + a.getAttribute("data-cat"));
       });
     });
   }
+  /* arrivée sur produits.html#cat-… depuis une autre page */
+  var m = /^#cat-([a-z]+)$/.exec(location.hash);
+  if(m) window.addEventListener("load", function(){ filtrer(m[1]); });
 
   /* 4. Apparition au changement de filtre : les cartes visibles arrivent l'une après l'autre */
   if(mouvement){
     document.querySelectorAll(".filtres button").forEach(function(b){
       b.addEventListener("click", function(){
+        var zone = b.closest("section") || document;
         var i = 0;
-        document.querySelectorAll("#produits .carte").forEach(function(c){
+        zone.querySelectorAll(".carte").forEach(function(c){
           c.classList.remove("entre");
           if(c.hidden) return;
           void c.offsetWidth;
@@ -78,15 +101,18 @@
   if(!souris) return;
   racine.classList.add("souris");
 
-  /* 2 et 3. Lumière qui suit la souris + carte qui s'incline (6° au plus) */
-  document.querySelectorAll("#produits .carte").forEach(function(c){
+  /* 2 et 3. Lumière qui suit la souris + carte qui s'incline (6° au plus).
+        Pas sur les cartes des carrousels qui défilent : elles bougent déjà. */
+  document.querySelectorAll("main .carte, main .choix-carte, main .module").forEach(function(c){
+    if(c.closest(".car-piste, .piste")) return;
+    c.classList.add("eclaire");
+    /* une carte très large s'incline moins */
+    var max = c.getBoundingClientRect().width > 600 ? 2 : 6;
     c.addEventListener("pointermove", function(e){
       var r = c.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
       c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
-      /* la grande carte est très large : on l'incline moins */
-      var max = c.classList.contains("carte-grande") ? 2 : 6;
       c.style.setProperty("--ry", ((x - 0.5) * 2 * max).toFixed(2) + "deg");
       c.style.setProperty("--rx", ((0.5 - y) * 2 * max).toFixed(2) + "deg");
       c.classList.add("incline");
@@ -98,7 +124,8 @@
   });
 
   /* 1. Bouton magnétique : le bouton est attiré vers la souris (8 px au plus) */
-  document.querySelectorAll("#produits .btn, .wa, .haut").forEach(function(b){
+  document.querySelectorAll("main .btn, header .btn, .wa, .remonter").forEach(function(b){
+    if(b.closest(".car-piste, .piste")) return;
     b.addEventListener("pointermove", function(e){
       var r = b.getBoundingClientRect();
       var dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
@@ -124,7 +151,7 @@
     if(e.pointerType !== "mouse") return;
     if(!anneau.classList.contains("vu")){ ax = e.clientX; ay = e.clientY; anneau.classList.add("vu"); }
     cx = e.clientX; cy = e.clientY;
-    anneau.classList.toggle("sur-lien", !!e.target.closest("a, button, summary, [role=button]"));
+    anneau.classList.toggle("sur-lien", !!e.target.closest("a, button, summary, [role=button], .carte[tabindex]"));
     if(!boucle) boucle = requestAnimationFrame(suivre);
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", function(){ anneau.classList.remove("vu"); });
