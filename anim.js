@@ -21,7 +21,7 @@
         pour ne jamais retarder l'affichage de ce que la personne voit en arrivant */
   var limite = window.innerHeight * 0.92;
   var cibles = gsap.utils.toArray(
-    ".grille > .carte, .etape, .etapes-courtes > div, .avis, .entete, .apropos-grille, .carte-wa, .autres, .chiffres > div, .contact h2"
+    ".grille > .carte, .etape, .etapes-courtes > div, .avis-grille, .entete, .apropos-grille, .carte-wa, .autres, .chiffres > div, .contact h2"
   ).filter(function(e){ return e.getBoundingClientRect().top > limite; });
   if(cibles.length){
     /* L'opacité n'est jamais touchée : les blocs restent visibles même si la personne ne défile pas
