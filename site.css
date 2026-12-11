@@ -463,7 +463,19 @@ details.formulaire summary:hover{border-color:var(--or)}
 .tarifs-cta-texte p + p{font-size:.88rem;color:rgba(245,243,238,.75);margin-top:2px}
 .tarifs-cta .btn{flex:none}
 @media (max-width:640px){
-  .tarifs .wrap{width:calc(100% - 20px)}
+  /* Téléphone : les formules l'une après l'autre (demande de Pierre) */
+  .tarifs-grille{grid-template-columns:1fr;gap:16px;max-width:460px;margin-inline:auto}
+  .formule{padding:24px 20px;border-radius:16px}
+  .formule h3{font-size:1.25rem}
+  .formule-prix{font-size:.9rem}
+  .formule-prix b{font-size:2rem}
+  .formule-remise,.formule-badge{font-size:.8rem}
+  .formule-pour,.formule-inclus{font-size:.88rem}
+  .formule-liste{font-size:.92rem;gap:10px}
+  .formule-liste li{padding-left:28px}
+  .formule-liste li::before{width:18px;height:18px}
+  .formule-liste li::after{left:5.5px;top:.4em;width:7px;height:4px}
+  .formule-wa{font-size:.95rem;padding:12px 16px}
   .formule-vedette{box-shadow:0 8px 20px rgba(18,38,63,.12)}
   .tarifs-cta{flex-wrap:wrap;gap:14px}
   .tarifs-cta-icone{width:48px;height:48px}
