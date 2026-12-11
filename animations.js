@@ -103,7 +103,7 @@
 
   /* 2 et 3. Lumière qui suit la souris + carte qui s'incline (6° au plus).
         Pas sur les cartes des carrousels qui défilent : elles bougent déjà. */
-  document.querySelectorAll("main .carte, main .choix-carte, main .module").forEach(function(c){
+  document.querySelectorAll("main .carte, main .choix-carte, main .module, main .formule").forEach(function(c){
     if(c.closest(".car-piste, .piste")) return;
     c.classList.add("eclaire");
     /* une carte très large s'incline moins */

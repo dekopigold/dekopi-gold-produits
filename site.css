@@ -427,6 +427,8 @@ details.formulaire summary:hover{border-color:var(--or)}
 .tarifs-tete p{color:var(--muted)}
 .tarifs-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px);align-items:stretch}
 .formule{position:relative;display:flex;flex-direction:column;background:var(--blanc);border:1px solid var(--lait);border-radius:clamp(10px,2vw,18px);padding:clamp(14px,3vw,32px) clamp(10px,2.4vw,28px)}
+.formule{transition:box-shadow .2s, transform .2s}
+.formule:hover{box-shadow:0 12px 30px rgba(18,38,63,.12);transform:translateY(-3px)}
 .formule h3{font-size:clamp(.95rem,2.2vw,1.35rem);color:var(--violet)}
 .formule-prix{margin-top:clamp(8px,1.6vw,16px);color:var(--muted);font-size:clamp(.68rem,1.4vw,.95rem);line-height:1.2}
 .formule-prix b{font-family:Fraunces,Georgia,serif;font-size:clamp(1.05rem,3.6vw,2.4rem);color:var(--encre);white-space:nowrap}
