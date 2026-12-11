@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 <link rel="stylesheet" href="animations.css?v=1">
 <script src="anim-tete.js"></script>
 <script defer src="vendor/gsap.min.js"></script>
@@ -35,7 +35,6 @@
 <script defer src="site.js?v=3"></script>
 <script defer src="anim.js?v=3"></script>
 <script defer src="animations.js?v=1"></script>
-<script defer src="anneau-offres.js?v=3"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -171,28 +170,68 @@
   </div>
 </section>
 
-<section id="produits" class="anneau-offres" aria-labelledby="titre-offres">
-  <!-- Le défilement de cette zone fait tourner l'anneau (voir anneau-offres.js). -->
-  <div class="anneau-piste" id="anneau-piste">
-    <div class="anneau-scene">
-      <div class="wrap anneau-tete">
-        <h2 id="titre-offres" data-fr="Ce que je propose" data-en="What I offer">Ce que je propose</h2>
-        <p data-fr="Les douze offres. Faites défiler la page pour les faire tourner." data-en="All twelve offers. Scroll the page to spin them.">Les douze offres. Faites défiler la page pour les faire tourner.</p>
-      </div>
-
-      <div class="ring" id="ring"></div>
-
-      <div class="anneau-legende">
-        <span class="a-num" id="a-num">01 / 09</span>
-        <h3 id="a-nom">WOE CS</h3>
-        <p class="a-type" id="a-type">Logiciel · Commerce de ciment</p>
-        <p class="a-prix" id="a-prix">12 000 FCFA / mois</p>
-        <p class="a-prix a-prix-an" id="a-prix-an" data-fr="120 000 FCFA / an · 2 mois offerts" data-en="120,000 FCFA / year · 2 months free">120 000 FCFA / an · 2 mois offerts</p>
-        <a class="btn btn-or" id="a-lien" href="produits.html#cimentstock" data-fr="Voir l'offre" data-en="See the offer">Voir l'offre</a>
-      </div>
+<section id="tarifs" class="tarifs" aria-labelledby="titre-tarifs">
+  <div class="wrap">
+    <div class="tarifs-tete">
+      <span class="tag" data-fr="Service · Site premium" data-en="Service · Premium website">Service · Site premium</span>
+      <h2 id="titre-tarifs" data-fr="Votre site premium, prix clairs" data-en="Your premium website, clear prices">Votre site premium, prix clairs</h2>
+      <p data-fr="Un site rapide sur téléphone, animé, avec commande par WhatsApp. Vous payez une fois, le site est à vous." data-en="A site that is fast on phones, animated, with ordering on WhatsApp. You pay once, the site is yours.">Un site rapide sur téléphone, animé, avec commande par WhatsApp. Vous payez une fois, le site est à vous.</p>
     </div>
+
+    <div class="tarifs-grille">
+      <article class="carte formule">
+        <div class="corps">
+          <h3 data-fr="Premium Essentiel" data-en="Premium Essential">Premium Essentiel</h3>
+          <p class="formule-pour" data-fr="Pour présenter votre activité sur une page." data-en="To present your business on one page.">Pour présenter votre activité sur une page.</p>
+          <div class="formule-prix"><b data-fr="100 000 F" data-en="100,000 F">100 000 F</b><span data-fr="une fois" data-en="one-time">une fois</span></div>
+          <ul class="formule-liste">
+            <li data-fr="Une page complète : accueil, services, avis, contact" data-en="One full page: home, services, reviews, contact">Une page complète : accueil, services, avis, contact</li>
+            <li data-fr="Bouton WhatsApp avec message prérempli" data-en="WhatsApp button with a ready-made message">Bouton WhatsApp avec message prérempli</li>
+            <li data-fr="Animations légères, pensé d'abord pour le téléphone" data-en="Light animations, phone first">Animations légères, pensé d'abord pour le téléphone</li>
+            <li data-fr="Référencement local Google (Lomé + votre métier)" data-en="Local Google search setup (Lomé + your trade)">Référencement local Google (Lomé + votre métier)</li>
+            <li data-fr="Livré en 5 jours" data-en="Delivered in 5 days">Livré en 5 jours</li>
+          </ul>
+          <a class="btn btn-ligne" href="#" data-wa="Bonjour DEKOPI GOLD, je veux un site Premium Essentiel (100 000 F). Mon activité : " data-fr="Choisir Essentiel" data-en="Choose Essential">Choisir Essentiel</a>
+        </div>
+      </article>
+
+      <article class="carte formule formule-vedette">
+        <div class="corps">
+          <span class="formule-badge" data-fr="Le plus demandé" data-en="Most requested">Le plus demandé</span>
+          <h3 data-fr="Premium Pro" data-en="Premium Pro">Premium Pro</h3>
+          <p class="formule-pour" data-fr="Pour un commerce qui montre et vend ses produits." data-en="For a shop that shows and sells its products.">Pour un commerce qui montre et vend ses produits.</p>
+          <div class="formule-prix"><b data-fr="200 000 F" data-en="200,000 F">200 000 F</b><span data-fr="une fois" data-en="one-time">une fois</span></div>
+          <ul class="formule-liste">
+            <li data-fr="Tout l'Essentiel, sur 5 pages maximum" data-en="Everything in Essential, up to 5 pages">Tout l'Essentiel, sur 5 pages maximum</li>
+            <li data-fr="Catalogue produits avec prix et commande WhatsApp" data-en="Product catalogue with prices and WhatsApp ordering">Catalogue produits avec prix et commande WhatsApp</li>
+            <li data-fr="Vos vidéos TikTok et vos réseaux sur le site" data-en="Your TikTok videos and social media on the site">Vos vidéos TikTok et vos réseaux sur le site</li>
+            <li data-fr="Mise à jour depuis Telegram (bot inclus)" data-en="Updates from Telegram (bot included)">Mise à jour depuis Telegram (bot inclus)</li>
+            <li data-fr="Mentions légales et conditions de vente" data-en="Legal notice and terms of sale">Mentions légales et conditions de vente</li>
+            <li data-fr="Livré en 7 jours" data-en="Delivered in 7 days">Livré en 7 jours</li>
+          </ul>
+          <a class="btn btn-or" href="#" data-wa="Bonjour DEKOPI GOLD, je veux un site Premium Pro (200 000 F). Mon activité : " data-fr="Choisir Pro" data-en="Choose Pro">Choisir Pro</a>
+        </div>
+      </article>
+
+      <article class="carte formule">
+        <div class="corps">
+          <h3 data-fr="Premium Sur mesure" data-en="Premium Custom">Premium Sur mesure</h3>
+          <p class="formule-pour" data-fr="Pour une PME avec des besoins particuliers." data-en="For a business with specific needs.">Pour une PME avec des besoins particuliers.</p>
+          <div class="formule-prix"><b data-fr="Sur devis" data-en="On quote">Sur devis</b><span data-fr="réponse sous 24 h" data-en="reply within 24 h">réponse sous 24 h</span></div>
+          <ul class="formule-liste">
+            <li data-fr="Tout le Pro, sans limite de pages" data-en="Everything in Pro, no page limit">Tout le Pro, sans limite de pages</li>
+            <li data-fr="Site en français et en anglais" data-en="Site in French and English">Site en français et en anglais</li>
+            <li data-fr="Formulaires, prise de rendez-vous, espace client" data-en="Forms, appointment booking, client area">Formulaires, prise de rendez-vous, espace client</li>
+            <li data-fr="Lien avec vos outils (Excel, Google Sheets)" data-en="Connected to your tools (Excel, Google Sheets)">Lien avec vos outils (Excel, Google Sheets)</li>
+          </ul>
+          <a class="btn btn-ligne" href="#" data-wa="Bonjour DEKOPI GOLD, je veux un devis pour un site Premium Sur mesure. Mon besoin : " data-fr="Demander un devis" data-en="Ask for a quote">Demander un devis</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="tarifs-note" data-fr="Nom de domaine et hébergement : on en parle ensemble selon votre choix. Paiement en deux fois : 50 % au début, 50 % à la livraison." data-en="Domain name and hosting: we discuss them together based on your choice. Pay in two parts: 50% at the start, 50% on delivery.">Nom de domaine et hébergement : on en parle ensemble selon votre choix. Paiement en deux fois : 50 % au début, 50 % à la livraison.</p>
+    <p class="suite"><a class="btn btn-ligne" href="produits.html" data-fr="Voir tous les produits" data-en="See all products">Voir tous les produits</a></p>
   </div>
-  <p class="suite"><a class="btn btn-ligne" href="produits.html" data-fr="Voir les douze offres" data-en="See all twelve offers">Voir les douze offres</a></p>
 </section>
 
 <!-- PREUVES -->
