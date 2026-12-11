@@ -431,6 +431,7 @@ details.formulaire summary:hover{border-color:var(--or)}
 .formule-prix{margin-top:clamp(8px,1.6vw,16px);color:var(--muted);font-size:clamp(.68rem,1.4vw,.95rem);line-height:1.2}
 .formule-prix b{font-family:Fraunces,Georgia,serif;font-size:clamp(1.05rem,3.6vw,2.4rem);color:var(--encre);white-space:nowrap}
 .formule-remise{margin-top:6px;align-self:flex-start;font-size:clamp(.62rem,1.25vw,.82rem);font-weight:600;color:var(--livre);background:rgba(46,125,91,.1);border-radius:6px;padding:3px 8px;line-height:1.3}
+.tarifs-suite{margin-top:clamp(16px,3vw,28px);text-align:center}
 .tarifs-maintenance{margin-top:clamp(16px,3vw,28px);border:1px dashed var(--livre);background:rgba(46,125,91,.06);border-radius:clamp(12px,2vw,18px);padding:clamp(14px,2.6vw,22px) clamp(16px,3.4vw,32px);text-align:center}
 .tarifs-maintenance-titre{font-weight:600;color:var(--encre);margin-bottom:4px}
 .tarifs-maintenance-titre b{font-family:Fraunces,Georgia,serif;font-size:1.25rem;margin-left:6px}
@@ -442,11 +443,11 @@ details.formulaire summary:hover{border-color:var(--or)}
 .formule-liste li::before{content:"";position:absolute;left:0;top:.05em;width:clamp(12px,1.7vw,18px);height:clamp(12px,1.7vw,18px);border:1.5px solid var(--livre);border-radius:50%}
 .formule-liste li::after{content:"";position:absolute;left:clamp(3.5px,.5vw,5.5px);top:clamp(.3em,.4em,.45em);width:clamp(5px,.7vw,7px);height:clamp(3px,.4vw,4px);border-left:1.5px solid var(--livre);border-bottom:1.5px solid var(--livre);transform:rotate(-45deg)}
 .formule-vedette{border:2px solid var(--or);background:#FFFBF4;box-shadow:0 14px 34px rgba(18,38,63,.12)}
-.formule-badge{align-self:center;margin-top:clamp(12px,2vw,22px);background:var(--or);color:var(--encre);font-size:clamp(.62rem,1.2vw,.82rem);font-weight:600;border-radius:99px;padding:5px clamp(10px,1.6vw,18px);white-space:nowrap}
+.formule-titre{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.formule-badge{background:var(--or);color:var(--encre);font-size:clamp(.62rem,1.2vw,.82rem);font-weight:600;border-radius:99px;padding:5px clamp(10px,1.6vw,18px);white-space:nowrap}
 .formule-wa{margin-top:clamp(12px,2vw,20px);width:100%;justify-content:center;gap:6px;background:#25D366;color:#0B2E1A;border-color:#25D366;font-size:clamp(.66rem,1.3vw,.9rem);padding:clamp(8px,1.2vw,12px) clamp(6px,1.2vw,16px);text-align:center;line-height:1.25}
 .formule-wa::before{content:"";flex:none;width:1.25em;height:1.25em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230B2E1A' d='M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z'/%3E%3C/svg%3E") center/contain no-repeat}
 .formule-wa:hover{background:#1EBE5A;border-color:#1EBE5A}
-.formule-badge + .formule-wa{margin-top:10px}
 .formule-sites{margin-top:8px;width:100%;justify-content:center;text-align:center;font-size:clamp(.66rem,1.3vw,.9rem);padding:clamp(7px,1.1vw,11px) clamp(6px,1.2vw,16px);line-height:1.25}
 /* Bouton du Pro : il clignote doucement (demande de Pierre), coupé si l'utilisateur réduit les animations */
 .formule-wa-pulse{animation:wa-pulse 1.6s ease-in-out infinite}
@@ -459,8 +460,6 @@ details.formulaire summary:hover{border-color:var(--or)}
 .tarifs-cta-titre{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.05rem,2.2vw,1.35rem);color:#fff}
 .tarifs-cta-texte p + p{font-size:.88rem;color:rgba(245,243,238,.75);margin-top:2px}
 .tarifs-cta .btn{flex:none}
-.tarifs-cta .tarifs-sites{border-color:var(--creme);color:var(--creme)}
-.tarifs-cta .tarifs-sites:hover{background:var(--creme);color:var(--encre)}
 @media (max-width:640px){
   .tarifs .wrap{width:calc(100% - 20px)}
   .formule-vedette{box-shadow:0 8px 20px rgba(18,38,63,.12)}
@@ -468,5 +467,5 @@ details.formulaire summary:hover{border-color:var(--or)}
   .tarifs-cta-icone{width:48px;height:48px}
   .tarifs-cta-icone svg{width:24px;height:24px}
   .tarifs-cta-texte{flex:1 1 calc(100% - 64px);min-width:0}
-  .tarifs-cta .btn{flex:1 1 0;justify-content:center;text-align:center;padding-inline:10px;font-size:.88rem}
+  .tarifs-cta .btn{flex:1 1 100%;justify-content:center;text-align:center}
 }

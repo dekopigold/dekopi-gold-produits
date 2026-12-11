@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="site.css?v=13">
 <link rel="stylesheet" href="animations.css?v=1">
 <script src="anim-tete.js"></script>
 <script defer src="vendor/gsap.min.js"></script>
@@ -195,7 +195,10 @@
       </article>
 
       <article class="formule formule-vedette">
-        <h3 data-fr="Pro" data-en="Pro">Pro</h3>
+        <div class="formule-titre">
+          <h3 data-fr="Pro" data-en="Pro">Pro</h3>
+          <span class="formule-badge" data-fr="Le plus choisi" data-en="Most chosen">Le plus choisi</span>
+        </div>
         <p class="formule-prix"><b data-fr="200 000 F" data-en="200,000 F">200 000 F</b> <span data-fr="une fois" data-en="one-time">une fois</span></p>
         <p class="formule-remise" data-fr="180 000 F avec la maintenance 1 an" data-en="180,000 F with 1-year maintenance">180 000 F avec la maintenance 1 an</p>
         <p class="formule-pour" data-fr="Jusqu'à 5 pages, livré en 7 jours" data-en="Up to 5 pages, delivered in 7 days">Jusqu'à 5 pages, livré en 7 jours</p>
@@ -206,7 +209,6 @@
           <li data-fr="Mise à jour depuis Telegram" data-en="Updates from Telegram">Mise à jour depuis Telegram</li>
           <li data-fr="Mentions légales, conditions de vente" data-en="Legal notice, terms of sale">Mentions légales, conditions de vente</li>
         </ul>
-        <span class="formule-badge" data-fr="Le plus choisi" data-en="Most chosen">Le plus choisi</span>
         <a class="btn formule-wa formule-wa-pulse" href="#" data-wa="Bonjour DEKOPI GOLD, je veux un site Premium Pro (200 000 F, 180 000 F avec la maintenance 1 an). Mon activité : " data-fr="WhatsApp" data-en="WhatsApp" aria-label="Commander sur WhatsApp">WhatsApp</a>
       </article>
 
@@ -226,6 +228,8 @@
       </article>
     </div>
 
+    <p class="tarifs-suite"><a class="btn btn-ligne" href="realisations.html" data-fr="Voir les sites livrés" data-en="See delivered sites">Voir les sites livrés</a></p>
+
     <div class="tarifs-maintenance">
       <p class="tarifs-maintenance-titre"><span data-fr="Maintenance" data-en="Maintenance">Maintenance</span> <b data-fr="5 000 FCFA / mois" data-en="5,000 FCFA / month">5 000 FCFA / mois</b></p>
       <p data-fr="Mises à jour, petites modifications et site toujours en ligne. Prenez la maintenance pour 1 an et vous avez 10 % de réduction sur votre site, quelle que soit la formule." data-en="Updates, small changes and your site always online. Take maintenance for 1 year and get 10% off your website, whichever plan you choose.">Mises à jour, petites modifications et site toujours en ligne. Prenez la maintenance pour 1 an et vous avez 10 % de réduction sur votre site, quelle que soit la formule.</p>
@@ -238,7 +242,6 @@
         <p data-fr="Paiement en deux fois : 50 % au début, 50 % à la livraison." data-en="Pay in two parts: 50% at the start, 50% on delivery.">Paiement en deux fois : 50 % au début, 50 % à la livraison.</p>
       </div>
       <a class="btn btn-or" href="#" data-wa="Bonjour DEKOPI GOLD, je veux un site premium. La formule qui m'intéresse : " data-fr="Choisir ma formule" data-en="Choose my plan">Choisir ma formule</a>
-      <a class="btn btn-ligne tarifs-sites" href="realisations.html" data-fr="Sites livrés" data-en="Delivered sites">Sites livrés</a>
     </div>
   </div>
 </section>
