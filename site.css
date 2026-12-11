@@ -459,12 +459,14 @@ details.formulaire summary:hover{border-color:var(--or)}
 .tarifs-cta-titre{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.05rem,2.2vw,1.35rem);color:#fff}
 .tarifs-cta-texte p + p{font-size:.88rem;color:rgba(245,243,238,.75);margin-top:2px}
 .tarifs-cta .btn{flex:none}
+.tarifs-cta .tarifs-sites{border-color:var(--creme);color:var(--creme)}
+.tarifs-cta .tarifs-sites:hover{background:var(--creme);color:var(--encre)}
 @media (max-width:640px){
   .tarifs .wrap{width:calc(100% - 20px)}
   .formule-vedette{box-shadow:0 8px 20px rgba(18,38,63,.12)}
   .tarifs-cta{flex-wrap:wrap;gap:14px}
   .tarifs-cta-icone{width:48px;height:48px}
   .tarifs-cta-icone svg{width:24px;height:24px}
-  .tarifs-cta-texte{flex:1 1 0;min-width:0}
-  .tarifs-cta .btn{flex:1 1 100%;justify-content:center}
+  .tarifs-cta-texte{flex:1 1 calc(100% - 64px);min-width:0}
+  .tarifs-cta .btn{flex:1 1 0;justify-content:center;text-align:center;padding-inline:10px;font-size:.88rem}
 }
