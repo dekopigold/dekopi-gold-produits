@@ -414,33 +414,36 @@ details.formulaire summary:hover{border-color:var(--or)}
 }
 .page-contact .wa{display:none}
 
-/* ===== Tarifs du site premium (accueil) ===== */
-.tarifs-tete{max-width:640px;margin-bottom:32px}
+/* ===== Tarifs du site premium (accueil) : trois formules côte à côte, sur tous les écrans ===== */
+.tarifs-tete{max-width:640px;margin:0 auto 32px;text-align:center}
 .tarifs-tete h2{margin:6px 0 8px}
 .tarifs-tete p{color:var(--muted)}
-.tarifs-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.formule .corps{padding:28px 24px;gap:12px}
-.formule h3{font-size:1.3rem}
-.carte .formule-pour{flex:none;font-size:.9rem}
-.formule-prix{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:12px 0;border-block:1px solid var(--lait)}
-.formule-prix b{font-family:Fraunces,Georgia,serif;font-size:2rem;line-height:1.1;color:var(--encre)}
-.formule-prix span{font-size:.85rem;color:var(--muted)}
-.formule-liste{list-style:none;padding:0;display:grid;gap:8px;align-content:start;flex:1;font-size:.9rem}
-.formule-liste li{position:relative;padding-left:24px}
-.formule-liste li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:2px solid var(--livre);border-bottom:2px solid var(--livre);transform:rotate(-45deg)}
-.formule .btn{margin-top:8px}
-.formule-vedette{border:2px solid var(--or);box-shadow:0 14px 34px rgba(18,38,63,.12)}
-.formule-badge{align-self:flex-start;background:var(--or);color:var(--encre);font-size:.75rem;font-weight:600;border-radius:99px;padding:3px 12px}
-.tarifs-note{margin-top:24px;font-size:.88rem;color:var(--muted);text-align:center}
-.tarifs-glisser{display:none;margin:-16px 0 16px;font-size:.85rem;color:var(--muted)}
-@media (max-width:1000px){
-  .tarifs-grille{gap:14px}
-  .formule .corps{padding:22px 16px}
-  .formule-prix b{font-size:1.6rem}
-}
-/* Téléphone et petite tablette : les trois formules restent côte à côte, on glisse pour comparer */
-@media (max-width:720px){
-  .tarifs-grille{grid-template-columns:repeat(3,82%);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;margin-inline:-16px;scroll-padding-inline:16px;scrollbar-width:thin}
-  .tarifs-grille > .formule{scroll-snap-align:start}
-  .tarifs-glisser{display:block}
+.tarifs-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px);align-items:stretch}
+.formule{position:relative;display:flex;flex-direction:column;background:var(--blanc);border:1px solid var(--lait);border-radius:clamp(10px,2vw,18px);padding:clamp(14px,3vw,32px) clamp(10px,2.4vw,28px)}
+.formule h3{font-size:clamp(.95rem,2.2vw,1.35rem);color:var(--violet)}
+.formule-prix{margin-top:clamp(8px,1.6vw,16px);color:var(--muted);font-size:clamp(.68rem,1.4vw,.95rem);line-height:1.2}
+.formule-prix b{font-family:Fraunces,Georgia,serif;font-size:clamp(1.05rem,3.6vw,2.4rem);color:var(--encre);white-space:nowrap}
+.formule-pour{margin-top:6px;font-size:clamp(.66rem,1.3vw,.88rem);color:var(--muted);padding-bottom:clamp(10px,2vw,20px);border-bottom:1px solid var(--lait)}
+.formule-inclus{margin:clamp(10px,2vw,20px) 0 clamp(6px,1.2vw,12px);font-size:clamp(.66rem,1.3vw,.88rem);font-weight:600;color:var(--encre)}
+.formule-liste{list-style:none;padding:0;display:grid;gap:clamp(6px,1.2vw,12px);align-content:start;flex:1;font-size:clamp(.66rem,1.35vw,.92rem);line-height:1.35}
+.formule-liste li{position:relative;padding-left:clamp(18px,2.6vw,28px)}
+.formule-liste li::before{content:"";position:absolute;left:0;top:.05em;width:clamp(12px,1.7vw,18px);height:clamp(12px,1.7vw,18px);border:1.5px solid var(--livre);border-radius:50%}
+.formule-liste li::after{content:"";position:absolute;left:clamp(3.5px,.5vw,5.5px);top:clamp(.3em,.4em,.45em);width:clamp(5px,.7vw,7px);height:clamp(3px,.4vw,4px);border-left:1.5px solid var(--livre);border-bottom:1.5px solid var(--livre);transform:rotate(-45deg)}
+.formule-vedette{border:2px solid var(--or);background:#FFFBF4;box-shadow:0 14px 34px rgba(18,38,63,.12)}
+.formule-badge{align-self:center;margin-top:clamp(12px,2vw,22px);background:var(--or);color:var(--encre);font-size:clamp(.62rem,1.2vw,.82rem);font-weight:600;border-radius:99px;padding:5px clamp(10px,1.6vw,18px);white-space:nowrap}
+.tarifs-cta{margin-top:clamp(16px,3vw,32px);display:flex;align-items:center;gap:20px;background:var(--encre);color:var(--creme);border-radius:clamp(12px,2vw,20px);padding:clamp(18px,3vw,28px) clamp(16px,3.4vw,36px)}
+.tarifs-cta-icone{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(244,168,58,.18)}
+.tarifs-cta-icone svg{width:30px;height:30px;fill:none;stroke:var(--or);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tarifs-cta-texte{flex:1}
+.tarifs-cta-titre{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.05rem,2.2vw,1.35rem);color:#fff}
+.tarifs-cta-texte p + p{font-size:.88rem;color:rgba(245,243,238,.75);margin-top:2px}
+.tarifs-cta .btn{flex:none}
+@media (max-width:640px){
+  .tarifs .wrap{width:calc(100% - 20px)}
+  .formule-vedette{box-shadow:0 8px 20px rgba(18,38,63,.12)}
+  .tarifs-cta{flex-wrap:wrap;gap:14px}
+  .tarifs-cta-icone{width:48px;height:48px}
+  .tarifs-cta-icone svg{width:24px;height:24px}
+  .tarifs-cta-texte{flex:1 1 0;min-width:0}
+  .tarifs-cta .btn{flex:1 1 100%;justify-content:center}
 }
