@@ -55,7 +55,14 @@ header{position:sticky;top:0;z-index:20;padding:12px 0;margin-bottom:calc(-1 * v
 .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
 .kicker{display:block;font-size:.85rem;font-weight:500;color:var(--or-clair);margin-bottom:16px}
 .hero p.lead{font-size:1.08rem;color:#D9E3EF;margin:20px 0 28px;max-width:34em}
-.hero p.hero-prix{display:inline-block;margin:-8px 0 24px;padding:8px 16px;border:1px solid var(--or);border-radius:99px;background:rgba(244,168,58,.16);color:#fff;font-weight:600}
+.hero p.hero-prix{position:relative;overflow:hidden;display:inline-block;margin:-8px 0 24px;padding:8px 18px 8px 10px;border:1px solid var(--or);border-radius:18px;line-height:1.6;background:rgba(244,168,58,.16);color:#fff;font-weight:600;animation:promo-bord 2.4s ease-in-out infinite}
+/* Promotion (demande de Pierre) : pastille qui pulse et reflet qui traverse l'offre ; coupé si l'utilisateur réduit les animations */
+.hero-prix .promo{display:inline-block;margin-right:6px;padding:2px 10px;border-radius:99px;background:var(--or);color:var(--encre);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px;animation:promo-pulse 1.2s ease-in-out infinite}
+.hero p.hero-prix::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:promo-reflet 3s ease-in-out infinite;pointer-events:none}
+@keyframes promo-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(244,168,58,.6)}50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(244,168,58,0)}}
+@keyframes promo-reflet{0%{left:-40%}60%,100%{left:130%}}
+@keyframes promo-bord{0%,100%{box-shadow:0 0 0 0 rgba(244,168,58,0)}50%{box-shadow:0 0 18px 2px rgba(244,168,58,.35)}}
+@media (prefers-reduced-motion:reduce){.hero p.hero-prix,.hero-prix .promo,.hero p.hero-prix::after{animation:none}.hero p.hero-prix::after{display:none}}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn-ligne{border-color:var(--creme);color:var(--creme)}
 .hero .btn-ligne:hover{background:var(--creme);color:var(--encre)}
