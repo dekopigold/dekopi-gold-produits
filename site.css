@@ -432,7 +432,15 @@ details.formulaire summary:hover{border-color:var(--or)}
 .formule-vedette{border:2px solid var(--or);box-shadow:0 14px 34px rgba(18,38,63,.12)}
 .formule-badge{align-self:flex-start;background:var(--or);color:var(--encre);font-size:.75rem;font-weight:600;border-radius:99px;padding:3px 12px}
 .tarifs-note{margin-top:24px;font-size:.88rem;color:var(--muted);text-align:center}
-@media (max-width:900px){
-  .tarifs-grille{grid-template-columns:1fr;max-width:480px;margin-inline:auto}
-  .formule-vedette{order:-1}
+.tarifs-glisser{display:none;margin:-16px 0 16px;font-size:.85rem;color:var(--muted)}
+@media (max-width:1000px){
+  .tarifs-grille{gap:14px}
+  .formule .corps{padding:22px 16px}
+  .formule-prix b{font-size:1.6rem}
+}
+/* Téléphone et petite tablette : les trois formules restent côte à côte, on glisse pour comparer */
+@media (max-width:720px){
+  .tarifs-grille{grid-template-columns:repeat(3,82%);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;margin-inline:-16px;scroll-padding-inline:16px;scrollbar-width:thin}
+  .tarifs-grille > .formule{scroll-snap-align:start}
+  .tarifs-glisser{display:block}
 }
