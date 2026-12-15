@@ -1,0 +1,28 @@
+# DEKOPI GOLD
+
+> Logiciels de gestion, sites vitrines et automatisation Excel pour les commerces et PME de Lomé (Togo). DEKOPI GOLD est le nom commercial de Pierre Kossi DEGBOEVI, informaticien depuis plus de 5 ans. Les logiciels marchent sans internet, sur l'ordinateur Windows du commerce. Commandes et questions par WhatsApp, réponse en général sous 24 heures.
+
+## Logiciels
+
+- [WOE CS (ex-CimentStock)](https://produits.pierredegboevi.com/cimentstock/): stock, ventes, achats et crédits clients d'un dépôt de ciment, au sac près. 30 jours d'essai gratuit, puis par mois et par ordinateur : Essentiel 6 000 FCFA, Pro 12 000 FCFA, Complet 18 000 FCFA (à l'année, 2 mois offerts). Modules en option à 8 000 FCFA chacun, une seule fois.
+- [Lotus QS](https://produits.pierredegboevi.com/lotusqs/): stock, ventes, achats et crédits clients d'une quincaillerie, avec scan de code-barres, vente au mètre ou au kilo et import Excel. 30 jours d'essai gratuit, puis par mois et par ordinateur : Essentiel 7 500 FCFA, Pro 15 000 FCFA, Complet 21 000 FCFA (à l'année, 2 mois offerts).
+- [ASSIMETO et Sagesse](https://produits.pierredegboevi.com/produits.html): une application de cuisine (courses, plats togolais) et une application de citations.
+
+## Sites vitrines
+
+- [Tarifs](https://produits.pierredegboevi.com/#tarifs): Essentiel 100 000 FCFA (une page, livré en 5 jours), Pro 200 000 FCFA (jusqu'à 5 pages, livré en 7 jours), Sur mesure sur devis. Paiement une fois : 50 % au début, 50 % à la livraison. Maintenance 5 000 FCFA par mois ; avec 1 an de maintenance, 10 % de réduction sur le site.
+- [Sites livrés](https://produits.pierredegboevi.com/realisations.html): les sites réalisés pour des commerces et PME de Lomé.
+
+## Autres services, guides et formations
+
+- [Toutes les offres](https://produits.pierredegboevi.com/produits.html): automatisation Excel/VBA/Access (diagnostic gratuit, puis devis), bot Telegram, guides PDF (CGI et LPF du Togo 2025), formations Alibaba et Pinduoduo et carte Solimi.
+- [Laana](https://affiliation.pierredegboevi.com/): guides d'achat gratuits pour équiper une boutique.
+- [Recommandés](https://produits.pierredegboevi.com/recommandes.html): outils d'autres entreprises que DEKOPI GOLD recommande ; certains liens sont affiliés.
+
+## Contact
+
+- Lomé, Togo ; travail à distance possible
+- Téléphone et WhatsApp : +228 91 51 20 41
+- E-mail : pierredegboevi@gmail.com
+- [Page contact](https://produits.pierredegboevi.com/contact.html)
+- [À propos](https://produits.pierredegboevi.com/a-propos.html)
