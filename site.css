@@ -492,3 +492,11 @@ details.formulaire summary:hover{border-color:var(--or)}
 .faq details[open] summary::after{content:"\2212"}
 .faq summary:hover{color:var(--violet)}
 .faq details p{padding:0 20px 18px;color:var(--muted)}
+
+/* Bandeau avis Google (page Produits) */
+.avis-google{padding:8px 0 40px}
+.avis-google-boite{display:flex;align-items:center;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;background:var(--blanc);border:1px solid var(--lait);border-left:4px solid var(--or);border-radius:var(--rayon);padding:22px 26px;max-width:820px}
+.avis-google h2{font-size:1.25rem;margin:0 0 4px}
+.avis-google p{margin:0;color:var(--muted)}
+.avis-google .btn{flex:none}
+@media (max-width:640px){.avis-google-boite{padding:20px 18px}.avis-google .btn{width:100%;justify-content:center}}
