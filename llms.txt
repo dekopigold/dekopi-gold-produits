@@ -15,9 +15,18 @@
 
 ## Autres services, guides et formations
 
-- [Toutes les offres](https://produits.pierredegboevi.com/produits.html): automatisation Excel/VBA/Access (diagnostic gratuit, puis devis), bot Telegram, guides PDF (CGI et LPF du Togo 2025), formations Alibaba et Pinduoduo et carte Solimi.
+- [Toutes les offres](https://produits.pierredegboevi.com/produits.html): la liste complète, avec les prix en FCFA quand ils sont fixés.
+- Automatisation Excel, VBA et Access : rapports, PDF en lot, tableaux de suivi, extraction de données. Diagnostic gratuit de 30 minutes, puis devis.
+- Bot Telegram : un bot privé branché sur votre site, qui publie une photo, un titre et une catégorie en une minute. Mise en place sur votre site comprise.
+- Formations : « Mettre son site à jour depuis Telegram » (guide PDF, code et vidéo, 10 000 FCFA) ; « Commander sur Alibaba et Pinduoduo » (cours pratique à Adidogomé, Amadahomé, 8 000 FCFA) ; « Savoir utiliser la carte Solimi » (YouTube ou visio, 500 FCFA).
+- Guides PDF : CGI et LPF du Togo, version 2025 (500 FCFA chacun, 1 000 FCFA les deux, reçus sur WhatsApp) ; « Garde la flamme, même à distance » (3 000 FCFA, paiement sur Chariow).
 - [Laana](https://affiliation.pierredegboevi.com/): guides d'achat gratuits pour équiper une boutique.
 - [Recommandés](https://produits.pierredegboevi.com/recommandes.html): outils d'autres entreprises que DEKOPI GOLD recommande ; certains liens sont affiliés.
+
+## Questions fréquentes
+
+- [Questions sur les offres](https://produits.pierredegboevi.com/produits.html#t-faq): ce que vend DEKOPI GOLD, fonctionnement sans internet, prix des logiciels et des sites, comment commander.
+- [Questions sur WOE CS](https://produits.pierredegboevi.com/cimentstock/#t-faq) et [sur Lotus QS](https://produits.pierredegboevi.com/lotusqs/#t-faq): essai de 30 jours, installation, ordinateur nécessaire, données, modules.
 
 ## Contact
 
@@ -26,3 +35,5 @@
 - E-mail : pierredegboevi@gmail.com
 - [Page contact](https://produits.pierredegboevi.com/contact.html)
 - [À propos](https://produits.pierredegboevi.com/a-propos.html)
+
+Dernière mise à jour : 18 décembre 2026.
