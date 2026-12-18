@@ -483,3 +483,12 @@ details.formulaire summary:hover{border-color:var(--or)}
   .tarifs-cta-texte{flex:1 1 calc(100% - 64px);min-width:0}
   .tarifs-cta .btn{flex:1 1 100%;justify-content:center;text-align:center}
 }
+/* FAQ de la page Produits */
+.faq h2{margin-bottom:18px}
+.faq details{background:var(--blanc);border:1px solid var(--lait);border-radius:10px;margin-bottom:10px;max-width:820px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:12px 20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--violet);flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:hover{color:var(--violet)}
+.faq details p{padding:0 20px 18px;color:var(--muted)}
