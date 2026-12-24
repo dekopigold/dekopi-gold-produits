@@ -4,8 +4,8 @@
 
 ## Logiciels
 
-- [WOE CS (ex-CimentStock)](https://produits.pierredegboevi.com/cimentstock/): stock, ventes, achats et crédits clients d'un dépôt de ciment, au sac près. 30 jours d'essai gratuit, puis par mois et par ordinateur : Essentiel 6 000 FCFA, Pro 12 000 FCFA, Complet 18 000 FCFA (à l'année, 2 mois offerts). Modules en option à 8 000 FCFA chacun, une seule fois.
-- [Lotus QS](https://produits.pierredegboevi.com/lotusqs/): stock, ventes, achats et crédits clients d'une quincaillerie, avec scan de code-barres, vente au mètre ou au kilo et import Excel. 30 jours d'essai gratuit, puis par mois et par ordinateur : Essentiel 7 500 FCFA, Pro 15 000 FCFA, Complet 21 000 FCFA (à l'année, 2 mois offerts).
+- [WOE CS (ex-CimentStock)](https://produits.pierredegboevi.com/cimentstock/): stock, ventes, achats et crédits clients d'un dépôt de ciment, au sac près. 30 jours d'essai gratuit, puis par mois et par PC principal : Essentiel 6 000 FCFA, Pro 12 000 FCFA, Complet 18 000 FCFA (à l'année, 2 mois offerts). Modules en option à 8 000 FCFA chacun, une seule fois.
+- [Lotus QS](https://produits.pierredegboevi.com/lotusqs/): stock, ventes, achats et crédits clients d'une quincaillerie, avec scan de code-barres, vente au mètre ou au kilo et import Excel. 30 jours d'essai gratuit, puis par mois et par PC principal : Essentiel 7 500 FCFA, Pro 15 000 FCFA, Complet 21 000 FCFA (à l'année, 2 mois offerts).
 - [ASSIMETO et Sagesse](https://produits.pierredegboevi.com/produits.html): une application de cuisine (courses, plats togolais) et une application de citations.
 
 ## Sites vitrines
