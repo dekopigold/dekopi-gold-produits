@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="site.css?v=17">
 <link rel="stylesheet" href="animations.css?v=1">
 <link rel="stylesheet" href="visite.css?v=1">
-<link rel="stylesheet" href="produits.css?v=1">
+<link rel="stylesheet" href="produits.css?v=2">
 <script src="anim-tete.js"></script>
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
@@ -38,7 +38,7 @@
 <script defer src="anim.js?v=3"></script>
 <script defer src="animations.js?v=1"></script>
 <script defer src="visite.js?v=1"></script>
-<script defer src="produits.js?v=1"></script>
+<script defer src="produits.js?v=2"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -527,7 +527,7 @@
 }
 </script>
 </head>
-<body class="page-produits">
+<body>
 
 <header>
   <div class="wrap nav">
@@ -555,21 +555,11 @@
 
 <main id="top">
 <div class="page-tete">
-  <div class="wrap tete-or">
-  <div class="tete-texte">
+  <div class="wrap">
     <h1 data-fr="Produits" data-en="Products">Produits</h1>
     <p data-fr="Toutes les offres de DEKOPI GOLD. Quand le prix est fixé, il est affiché ; sinon je fais un devis. Le bouton « Commander » ouvre WhatsApp avec le message déjà écrit." data-en="All DEKOPI GOLD offers. When the price is set, it is shown; otherwise I give a quote. The “Order” button opens WhatsApp with the message already written.">Toutes les offres de DEKOPI GOLD. Quand le prix est fixé, il est affiché ; sinon je fais un devis. Le bouton « Commander » ouvre WhatsApp avec le message déjà écrit.</p>
     <p data-fr="DEKOPI GOLD, à Lomé (Togo), vend des logiciels de gestion qui marchent sans internet, des sites vitrines, des automatisations Excel, VBA et Access, des guides PDF et des formations. Les prix sont en FCFA." data-en="DEKOPI GOLD, in Lomé (Togo), sells management software that works without internet, showcase websites, Excel, VBA and Access automation, PDF guides and training. Prices are in FCFA.">DEKOPI GOLD, à Lomé (Togo), vend des logiciels de gestion qui marchent sans internet, des sites vitrines, des automatisations Excel, VBA et Access, des guides PDF et des formations. Les prix sont en FCFA.</p>
     <button type="button" class="visite-lancer" data-visite hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M12.8 7.2l-1.7 3.9-3.9 1.7 1.7-3.9z"/></svg><span data-fr="Visite guidée" data-en="Guided tour">Visite guidée</span></button>
-  </div>
-  <!-- Rectangle d'or 13 × 8 : un carré par catégorie (8, 5, 3, 2). Un clic applique le filtre ; produits.js recompte les offres. -->
-  <nav class="plan-or" aria-label="Catégories">
-    <a class="p8" href="#cat-logiciel" data-plan="logiciel"><b>4</b><span data-fr="Logiciels" data-en="Software">Logiciels</span></a>
-    <a class="p5" href="#cat-service" data-plan="service"><b>3</b><span data-fr="Services" data-en="Services">Services</span></a>
-    <a class="p3" href="#cat-formation" data-plan="formation"><b>3</b><span data-fr="Formations" data-en="Training">Formations</span></a>
-    <a class="p2" href="#cat-guide" data-plan="guide"><b>3</b><span data-fr="Guides" data-en="Guides">Guides</span></a>
-    <svg viewBox="0 0 13 8" aria-hidden="true"><path class="traits" d="M8 0V8M8 5H13M10 5V8M8 6H10M9 5V6"/><path class="courbe" d="M0 8A8 8 0 0 1 8 0A5 5 0 0 1 13 5A3 3 0 0 1 10 8A2 2 0 0 1 8 6A1 1 0 0 1 9 5A1 1 0 0 1 10 6"/></svg>
-  </nav>
   </div>
 </div>
 
@@ -586,14 +576,11 @@
       <button data-f="formation" data-fr="Formations" data-en="Training">Formations</button>
     </div>
 
-    <!-- MOSAÏQUE DE FIBONACCI (styles : produits.css). Grille de 13 colonnes ; la taille de chaque carte est dans sa classe :
-         t8, t5, t3 ou t13 (largeur), « carre » (5 × 5) et « couche » (5 × 3, image à gauche).
-         Une ligne fait toujours 13 : 8+5, 5+3+5 ou 13. Une nouvelle carte sans classe de taille prend 5 colonnes.
-         « compacte » : sur téléphone, petite image à côté du titre (rangs autres que 1, 2, 3, 5, 8 et 13). -->
+    <!-- Disposition de Fibonacci (produits.css) : 13 cartes en rangées de 1, 2, 3, 2, 3 et 2.
+         Rangées de 2 : « large » (8) et « etroite » (5), le grand côté alterne. Rangées de 3 : trois cartes égales, sans classe. -->
     <div class="grille" data-vue="tous">
-      <svg class="spirale" viewBox="0 0 13 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 8A8 8 0 0 1 8 0A5 5 0 0 1 13 5A3 3 0 0 1 10 8A2 2 0 0 1 8 6A1 1 0 0 1 9 5A1 1 0 0 1 10 6"/></svg>
-      <article id="formation-bot-telegram" class="carte t8" data-cat="formation">
-        <div class="vignette photo"><img src="formation-bot-telegram.webp" width="1300" height="813" fetchpriority="high" alt="Affiche de la formation : créez le bot Telegram de votre site, guide PDF, code fourni et vidéo, 10 000 F CFA"></div>
+      <article id="formation-bot-telegram" class="carte carte-grande" data-cat="formation">
+        <div class="vignette photo"><img src="formation-bot-telegram.webp" width="1300" height="813" loading="lazy" alt="Affiche de la formation : créez le bot Telegram de votre site, guide PDF, code fourni et vidéo, 10 000 F CFA"></div>
         <div class="corps">
           <span class="tag" data-fr="Formation · Guide PDF et vidéo" data-en="Training · PDF guide and video">Formation · Guide PDF et vidéo</span>
           <h3 data-fr="Mettre son site à jour depuis Telegram" data-en="Update your website from Telegram">Mettre son site à jour depuis Telegram</h3>
@@ -603,34 +590,31 @@
         </div>
       </article>
 
-      <article id="cimentstock" class="carte t5 carre" data-cat="logiciel">
+      <article id="cimentstock" class="carte large" data-cat="logiciel">
         <div class="vignette photo"><img src="cimentstock.webp" width="960" height="600" loading="lazy" alt="Tableau de bord de WOE CS : ventes du jour, stock disponible, dernières ventes"></div>
         <div class="corps">
           <span class="tag" data-fr="Logiciel · Commerce de ciment" data-en="Software · Cement shops">Logiciel · Commerce de ciment</span>
           <h3 class="titre-logo"><img src="cimentstock/woe-cs.png" width="36" height="36" alt="Logo WOE CS">WOE CS</h3>
-          <p data-fr="Achats, ventes et stock d'un dépôt de ciment. Fonctionne sans internet, vos données restent sur votre ordinateur." data-en="Purchases, sales and stock for a cement depot. Works without internet; your data stays on your computer.">Achats, ventes et stock d'un dépôt de ciment. Fonctionne sans internet, vos données restent sur votre ordinateur.</p>
+          <p data-fr="Achats, ventes et stock d'un dépôt de ciment. Fonctionne sans internet, vos données restent sur votre ordinateur. Modules en option : Caisse, Devis et bons de livraison, et États financiers, 8 000 FCFA chacun, une seule fois." data-en="Purchases, sales and stock for a cement depot. Works without internet; your data stays on your computer. Optional modules: Cash register, Quotes and delivery notes, and Financial statements, 8,000 FCFA each, one-time.">Achats, ventes et stock d'un dépôt de ciment. Fonctionne sans internet, vos données restent sur votre ordinateur. Modules en option : Caisse, Devis et bons de livraison, et États financiers, 8 000 FCFA chacun, une seule fois.</p>
           <div class="prix" data-fr="Essentiel · 6 000 FCFA / mois" data-en="Essential · 6,000 FCFA / month">Essentiel · 6 000 FCFA / mois</div>
           <div class="prix prix-an" data-fr="1 mois gratuit pour commencer" data-en="First month free">1 mois gratuit pour commencer</div>
           <a class="btn btn-or" href="cimentstock/" data-fr="Voir l'offre" data-en="See the offer">Voir l'offre</a>
         </div>
       </article>
 
-      <article id="lotusqs" class="carte t5 couche" data-cat="logiciel">
+      <article id="lotusqs" class="carte etroite" data-cat="logiciel">
         <div class="vignette photo"><img src="lotusqs.webp" width="960" height="600" loading="lazy" alt="Tableau de bord de Lotus QS : ventes du jour, argent encaissé, crédits clients, stock bas"></div>
         <div class="corps">
           <span class="tag" data-fr="Logiciel · Quincaillerie" data-en="Software · Hardware stores">Logiciel · Quincaillerie</span>
           <h3 class="titre-logo"><img src="lotusqs/lotus-qs.png" width="36" height="36" alt="Logo Lotus QS">Lotus QS</h3>
-          <p data-fr="Articles, ventes au mètre ou au kilo, scan de code-barres, achats et stock d'une quincaillerie. Import Excel, fonctionne sans internet." data-en="Items, sales by the metre or kilo, barcode scanning, purchases and stock for a hardware store. Excel import, works without internet.">Articles, ventes au mètre ou au kilo, scan de code-barres, achats et stock d'une quincaillerie. Import Excel, fonctionne sans internet.</p>
+          <p data-fr="Articles, ventes au mètre ou au kilo, scan de code-barres, achats et stock d'une quincaillerie. Import Excel, fonctionne sans internet. Modules en option : Caisse, Devis et bons de livraison, et États financiers, 8 000 FCFA chacun, une seule fois." data-en="Items, sales by the metre or kilo, barcode scanning, purchases and stock for a hardware store. Excel import, works without internet. Optional modules: Cash register, Quotes and delivery notes, and Financial statements, 8,000 FCFA each, one-time.">Articles, ventes au mètre ou au kilo, scan de code-barres, achats et stock d'une quincaillerie. Import Excel, fonctionne sans internet. Modules en option : Caisse, Devis et bons de livraison, et États financiers, 8 000 FCFA chacun, une seule fois.</p>
           <div class="prix" data-fr="Essentiel · 7 500 FCFA / mois" data-en="Essential · 7,500 FCFA / month">Essentiel · 7 500 FCFA / mois</div>
           <div class="prix prix-an" data-fr="1 mois gratuit pour commencer" data-en="First month free">1 mois gratuit pour commencer</div>
           <a class="btn btn-or" href="lotusqs/" data-fr="Voir l'offre" data-en="See the offer">Voir l'offre</a>
         </div>
       </article>
 
-      <!-- bande de 1 : la phrase commune à WOE CS et Lotus QS -->
-      <div class="carte note" data-cat="logiciel"><p data-fr="Modules en option pour WOE CS et Lotus QS : Caisse, Devis et bons de livraison, États financiers. 8 000 FCFA chacun, une seule fois." data-en="Optional modules for WOE CS and Lotus QS: Cash register, Quotes and delivery notes, Financial statements. 8,000 FCFA each, one-time.">Modules en option pour WOE CS et Lotus QS : Caisse, Devis et bons de livraison, États financiers. 8 000 FCFA chacun, une seule fois.</p></div>
-
-      <article id="assimeto" class="carte t5 compacte" data-cat="logiciel">
+      <article id="assimeto" class="carte" data-cat="logiciel">
         <div class="vignette photo"><img src="assimeto.webp" width="960" height="600" loading="lazy" alt="Application ASSIMETO : courses, stock et plats togolais"></div>
         <div class="corps">
           <span class="tag" data-fr="Application · Cuisine et courses" data-en="App · Cooking and groceries">Application · Cuisine et courses</span>
@@ -641,7 +625,7 @@
         </div>
       </article>
 
-      <article id="sagesse" class="carte t3" data-cat="logiciel">
+      <article id="sagesse" class="carte" data-cat="logiciel">
         <div class="vignette photo"><div class="sag-phones" role="img" aria-label="Application Sagesse, trois écrans : une citation de Sénèque, la liste des auteurs et les citations favorites"><img class="tel" src="sagesse-tel-1.webp" width="300" height="619" alt="" loading="lazy"><img class="tel" src="sagesse-tel-2.webp" width="300" height="619" alt="" loading="lazy"><img class="tel" src="sagesse-tel-3.webp" width="300" height="619" alt="" loading="lazy"></div></div>
         <div class="corps">
           <span class="tag" data-fr="Application mobile · Citations" data-en="Mobile app · Quotes">Application mobile · Citations</span>
@@ -652,18 +636,7 @@
         </div>
       </article>
 
-      <article id="bot-telegram" class="carte t5 compacte" data-cat="service">
-        <div class="vignette photo"><img src="service-bot-telegram.webp" width="1300" height="813" loading="lazy" alt="Affiche du service : mettez votre site à jour depuis Telegram, mise en place du bot 15 000 F CFA"></div>
-        <div class="corps">
-          <span class="tag" data-fr="Service · Bot Telegram" data-en="Service · Telegram bot">Service · Bot Telegram</span>
-          <h3 data-fr="Mise en place de votre bot Telegram" data-en="Telegram bot setup for your site">Mise en place de votre bot Telegram</h3>
-          <p data-fr="Je crée un bot Telegram privé et je le branche sur votre site : vous envoyez une photo, un titre et une catégorie, et le projet ou l'article apparaît dans la minute. La mise en place sur votre site est comprise." data-en="I build a private Telegram bot and connect it to your website: you send a photo, a title and a category, and the project or article shows up within a minute. Setting it up on your website is included.">Je crée un bot Telegram privé et je le branche sur votre site : vous envoyez une photo, un titre et une catégorie, et le projet ou l'article apparaît dans la minute. La mise en place sur votre site est comprise.</p>
-          <div class="prix" data-fr="15 000 FCFA · mise en place" data-en="15,000 FCFA · setup">15 000 FCFA · mise en place</div>
-          <a class="btn btn-or" href="#" data-wa="Bonjour DEKOPI GOLD, je voudrais la mise en place d'un bot Telegram sur mon site (15 000 FCFA). Mon site : " data-fr="Commander sur WhatsApp" data-en="Order on WhatsApp">Commander sur WhatsApp</a>
-        </div>
-      </article>
-
-      <article id="automatisation" class="carte t5 carre compacte" data-cat="service">
+      <article id="automatisation" class="carte" data-cat="service">
         <div class="vignette photo"><img src="automatisation.webp" width="960" height="600" loading="lazy" alt="Un tableau Excel dont les PDF sont générés automatiquement par une macro VBA, avec le gain « 2 jours → 1 h »"></div>
         <div class="corps">
           <span class="tag" data-fr="Service · Excel, VBA, Access" data-en="Service · Excel, VBA, Access">Service · Excel, VBA, Access</span>
@@ -674,18 +647,18 @@
         </div>
       </article>
 
-      <article id="laana" class="carte t5 couche" data-cat="guide">
-        <div class="vignette photo"><img src="laana.webp" width="960" height="600" loading="lazy" alt="Site Laana : guides d'achat pour équiper une boutique, avec le logo en étiquette de prix"></div>
+      <article id="bot-telegram" class="carte etroite" data-cat="service">
+        <div class="vignette photo"><img src="service-bot-telegram.webp" width="1300" height="813" loading="lazy" alt="Affiche du service : mettez votre site à jour depuis Telegram, mise en place du bot 15 000 F CFA"></div>
         <div class="corps">
-          <span class="tag" data-fr="Guides en ligne · Matériel de boutique" data-en="Online guides · Shop equipment">Guides en ligne · Matériel de boutique</span>
-          <h3>Laana</h3>
-          <p data-fr="Des guides d'achat pour équiper une boutique sans se tromper : lecteur de codes-barres, imprimante de tickets, onduleur et kit solaire, avec les critères à vérifier avant de payer." data-en="Buying guides to equip a shop without mistakes: barcode scanner, receipt printer, UPS and solar kit, with the points to check before paying.">Des guides d'achat pour équiper une boutique sans se tromper : lecteur de codes-barres, imprimante de tickets, onduleur et kit solaire, avec les critères à vérifier avant de payer.</p>
-          <div class="prix" data-fr="Gratuit" data-en="Free">Gratuit</div>
-          <a class="btn btn-or" href="https://affiliation.pierredegboevi.com/" target="_blank" rel="noopener" data-fr="Lire les guides" data-en="Read the guides">Lire les guides</a>
+          <span class="tag" data-fr="Service · Bot Telegram" data-en="Service · Telegram bot">Service · Bot Telegram</span>
+          <h3 data-fr="Mise en place de votre bot Telegram" data-en="Telegram bot setup for your site">Mise en place de votre bot Telegram</h3>
+          <p data-fr="Je crée un bot Telegram privé et je le branche sur votre site : vous envoyez une photo, un titre et une catégorie, et le projet ou l'article apparaît dans la minute. La mise en place sur votre site est comprise." data-en="I build a private Telegram bot and connect it to your website: you send a photo, a title and a category, and the project or article shows up within a minute. Setting it up on your website is included.">Je crée un bot Telegram privé et je le branche sur votre site : vous envoyez une photo, un titre et une catégorie, et le projet ou l'article apparaît dans la minute. La mise en place sur votre site est comprise.</p>
+          <div class="prix" data-fr="15 000 FCFA · mise en place" data-en="15,000 FCFA · setup">15 000 FCFA · mise en place</div>
+          <a class="btn btn-or" href="#" data-wa="Bonjour DEKOPI GOLD, je voudrais la mise en place d'un bot Telegram sur mon site (15 000 FCFA). Mon site : " data-fr="Commander sur WhatsApp" data-en="Order on WhatsApp">Commander sur WhatsApp</a>
         </div>
       </article>
 
-      <article id="site-vitrine" class="carte t8 compacte" data-cat="service">
+      <article id="site-vitrine" class="carte large" data-cat="service">
         <div class="vignette photo"><img src="site-vitrine.webp" width="960" height="600" loading="lazy" alt="Les sites BrendaSTYLE et Dongshoes affichés dans des fenêtres de navigateur, avec un bouton Commander sur WhatsApp"></div>
         <div class="corps">
           <span class="tag" data-fr="Service · Site vitrine" data-en="Service · Showcase website">Service · Site vitrine</span>
@@ -696,7 +669,18 @@
         </div>
       </article>
 
-      <article id="garde-la-flamme" class="carte t5 compacte carte-flamme" data-cat="guide">
+      <article id="laana" class="carte" data-cat="guide">
+        <div class="vignette photo"><img src="laana.webp" width="960" height="600" loading="lazy" alt="Site Laana : guides d'achat pour équiper une boutique, avec le logo en étiquette de prix"></div>
+        <div class="corps">
+          <span class="tag" data-fr="Guides en ligne · Matériel de boutique" data-en="Online guides · Shop equipment">Guides en ligne · Matériel de boutique</span>
+          <h3>Laana</h3>
+          <p data-fr="Des guides d'achat pour équiper une boutique sans se tromper : lecteur de codes-barres, imprimante de tickets, onduleur et kit solaire, avec les critères à vérifier avant de payer." data-en="Buying guides to equip a shop without mistakes: barcode scanner, receipt printer, UPS and solar kit, with the points to check before paying.">Des guides d'achat pour équiper une boutique sans se tromper : lecteur de codes-barres, imprimante de tickets, onduleur et kit solaire, avec les critères à vérifier avant de payer.</p>
+          <div class="prix" data-fr="Gratuit" data-en="Free">Gratuit</div>
+          <a class="btn btn-or" href="https://affiliation.pierredegboevi.com/" target="_blank" rel="noopener" data-fr="Lire les guides" data-en="Read the guides">Lire les guides</a>
+        </div>
+      </article>
+
+      <article id="garde-la-flamme" class="carte carte-flamme" data-cat="guide">
         <div class="vignette photo flamme" tabindex="0" role="group" aria-label="Carte Garde la flamme">
           <img src="garde-la-flamme.webp" width="960" height="600" loading="lazy" alt="Affiche du guide « Garde la flamme, même à distance » : guide PDF, 5 leçons et 2 bonus">
           <span class="sol-badge" data-fr="Lien d'achat" data-en="Purchase link">Lien d'achat</span>
@@ -715,7 +699,8 @@
         </div>
       </article>
 
-      <article id="formation-solimi" class="carte t3 compacte carte-solimi" data-cat="formation">
+
+      <article id="formation-solimi" class="carte carte-solimi" data-cat="formation">
         <div class="vignette photo solimi" tabindex="0" role="group" aria-label="Carte Solimi">
           <img class="sol-fond" src="solimi-affiche.webp" width="219" height="234" alt="" aria-hidden="true" loading="lazy">
           <img class="sol-affiche" src="solimi-affiche.webp" width="219" height="234" loading="lazy" alt="Affiche Solimi : votre carte prépayée Solimi est enfin disponible">
@@ -733,23 +718,10 @@
           <p data-fr="Une formation pour prendre en main la carte prépayée Solimi, pas à pas. Suivez-la sur YouTube ou en visioconférence." data-en="A training to get started with the Solimi prepaid card, step by step. Follow it on YouTube or by video call.">Une formation pour prendre en main la carte prépayée Solimi, pas à pas. Suivez-la sur YouTube ou en visioconférence.</p>
           <div class="prix" data-fr="500 FCFA · YouTube ou visio" data-en="500 FCFA · YouTube or video call">500 FCFA · YouTube ou visio</div>
           <a class="btn btn-or" href="#" data-wa="Bonjour DEKOPI GOLD, je veux suivre la formation sur la carte Solimi (500 FCFA). Je préfère YouTube ou visio : " data-fr="S'inscrire sur WhatsApp" data-en="Sign up on WhatsApp">S'inscrire sur WhatsApp</a>
-          <a class="btn btn-ligne parrain-tel" href="#" data-wa="Bonjour DEKOPI GOLD, je voudrais obtenir un code de parrainage Solimi (300 FCFA)." data-fr="Code de parrainage (300 FCFA)" data-en="Referral code (300 FCFA)">Code de parrainage (300 FCFA)</a>
         </div>
       </article>
 
-      <article id="formation-alibaba-pinduoduo" class="carte t5 compacte" data-cat="formation">
-        <div class="vignette photo"><img src="formation-alibaba-pinduoduo.webp" width="1300" height="813" loading="lazy" alt="Affiche de la formation Alibaba et Pinduoduo : cours pratique 100 % terrain, 8 000 F seulement"></div>
-        <div class="corps">
-          <span class="tag" data-fr="Formation pratique · Alibaba et Pinduoduo" data-en="Hands-on training · Alibaba and Pinduoduo">Formation pratique · Alibaba et Pinduoduo</span>
-          <h3 data-fr="Commander sur Alibaba et Pinduoduo" data-en="Ordering on Alibaba and Pinduoduo">Commander sur Alibaba et Pinduoduo</h3>
-          <p data-fr="Apprenez à commander moins cher et à lancer votre business. Cours pratique 100 % terrain, accompagnement personnalisé et suivi jusqu'à la réception du colis. Les liens YouTube pour apprendre Alibaba et 1688 sont fournis avec la formation. Lieu : Adidogomé (Amadahomé)." data-en="Learn to order for less and launch your business. 100% hands-on course, personal coaching and follow-up until your parcel arrives. YouTube links to learn Alibaba and 1688 are included with the training. Location: Adidogomé (Amadahomé).">Apprenez à commander moins cher et à lancer votre business. Cours pratique 100 % terrain, accompagnement personnalisé et suivi jusqu'à la réception du colis. Les liens YouTube pour apprendre Alibaba et 1688 sont fournis avec la formation. Lieu : Adidogomé (Amadahomé).</p>
-          <div class="prix" data-fr="8 000 FCFA" data-en="8,000 FCFA">8 000 FCFA</div>
-          <a class="btn btn-or" href="#" data-wa="Bonjour DEKOPI GOLD, je veux m'inscrire à la formation Alibaba et Pinduoduo (8 000 FCFA)." data-fr="S'inscrire sur WhatsApp" data-en="Sign up on WhatsApp">S'inscrire sur WhatsApp</a>
-          <a class="btn btn-ligne" href="https://youtu.be/lXn75UIGjFI" target="_blank" rel="noopener" data-fr="Voir la vidéo gratuite sur YouTube" data-en="Watch the free video on YouTube">Voir la vidéo gratuite sur YouTube</a>
-        </div>
-      </article>
-
-      <article id="cgi-lpf" class="carte t13 carte-cgi" data-cat="guide">
+      <article id="cgi-lpf" class="carte large carte-cgi" data-cat="guide">
         <div class="vignette photo cahier" tabindex="0" role="group" aria-label="Carte CGI et LPF">
           <img class="cah-fond" src="cahier-fiscal.webp" width="560" height="494" alt="" aria-hidden="true" loading="lazy">
           <img class="cah-image" src="cahier-fiscal.webp" width="560" height="494" loading="lazy" alt="Cahier fiscal : principales dispositions de la loi de finances 2026">
@@ -773,6 +745,18 @@
           </div>
         </div>
       </article>
+
+      <article id="formation-alibaba-pinduoduo" class="carte etroite" data-cat="formation">
+        <div class="vignette photo"><img src="formation-alibaba-pinduoduo.webp" width="1300" height="813" loading="lazy" alt="Affiche de la formation Alibaba et Pinduoduo : cours pratique 100 % terrain, 8 000 F seulement"></div>
+        <div class="corps">
+          <span class="tag" data-fr="Formation pratique · Alibaba et Pinduoduo" data-en="Hands-on training · Alibaba and Pinduoduo">Formation pratique · Alibaba et Pinduoduo</span>
+          <h3 data-fr="Commander sur Alibaba et Pinduoduo" data-en="Ordering on Alibaba and Pinduoduo">Commander sur Alibaba et Pinduoduo</h3>
+          <p data-fr="Apprenez à commander moins cher et à lancer votre business. Cours pratique 100 % terrain, accompagnement personnalisé et suivi jusqu'à la réception du colis. Les liens YouTube pour apprendre Alibaba et 1688 sont fournis avec la formation. Lieu : Adidogomé (Amadahomé)." data-en="Learn to order for less and launch your business. 100% hands-on course, personal coaching and follow-up until your parcel arrives. YouTube links to learn Alibaba and 1688 are included with the training. Location: Adidogomé (Amadahomé).">Apprenez à commander moins cher et à lancer votre business. Cours pratique 100 % terrain, accompagnement personnalisé et suivi jusqu'à la réception du colis. Les liens YouTube pour apprendre Alibaba et 1688 sont fournis avec la formation. Lieu : Adidogomé (Amadahomé).</p>
+          <div class="prix" data-fr="8 000 FCFA" data-en="8,000 FCFA">8 000 FCFA</div>
+          <a class="btn btn-or" href="#" data-wa="Bonjour DEKOPI GOLD, je veux m'inscrire à la formation Alibaba et Pinduoduo (8 000 FCFA)." data-fr="S'inscrire sur WhatsApp" data-en="Sign up on WhatsApp">S'inscrire sur WhatsApp</a>
+          <a class="btn btn-ligne" href="https://youtu.be/lXn75UIGjFI" target="_blank" rel="noopener" data-fr="Voir la vidéo gratuite sur YouTube" data-en="Watch the free video on YouTube">Voir la vidéo gratuite sur YouTube</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -793,7 +777,6 @@
 <section class="faq" aria-labelledby="t-faq">
   <div class="wrap">
     <h2 id="t-faq" data-fr="Questions fréquentes" data-en="Frequently asked questions">Questions fréquentes</h2>
-    <div class="faq-liste">
     <details>
       <summary data-fr="Que vend DEKOPI GOLD ?" data-en="What does DEKOPI GOLD sell?">Que vend DEKOPI GOLD&nbsp;?</summary>
       <p data-fr="Des logiciels de gestion pour ordinateur Windows qui marchent sans internet (WOE CS pour les dépôts de ciment, Lotus QS pour les quincailleries), des sites vitrines, des automatisations Excel, VBA et Access, des bots Telegram, des guides PDF et des formations. DEKOPI GOLD est à Lomé, au Togo, et peut aussi travailler à distance." data-en="Management software for Windows computers that works without internet (WOE CS for cement depots, Lotus QS for hardware stores), showcase websites, Excel, VBA and Access automation, Telegram bots, PDF guides and training. DEKOPI GOLD is in Lomé, Togo, and can also work remotely.">Des logiciels de gestion pour ordinateur Windows qui marchent sans internet (WOE CS pour les dépôts de ciment, Lotus QS pour les quincailleries), des sites vitrines, des automatisations Excel, VBA et Access, des bots Telegram, des guides PDF et des formations. DEKOPI GOLD est à Lomé, au Togo, et peut aussi travailler à distance.</p>
@@ -818,7 +801,6 @@
       <summary data-fr="Comment commander ?" data-en="How do I order?">Comment commander&nbsp;?</summary>
       <p data-fr="Le bouton « Commander » ouvre WhatsApp avec le message déjà écrit. Pour un service sur devis, je vous envoie le prix et le délai par écrit, et un acompte de 50 % lance le travail. Je réponds en général sous 24 heures au +228 91 51 20 41." data-en="The “Order” button opens WhatsApp with the message already written. For a quoted service, I send you the price and the deadline in writing, and a 50% deposit starts the work. I usually reply within 24 hours at +228 91 51 20 41.">Le bouton « Commander » ouvre WhatsApp avec le message déjà écrit. Pour un service sur devis, je vous envoie le prix et le délai par écrit, et un acompte de 50 % lance le travail. Je réponds en général sous 24 heures au +228 91 51 20 41.</p>
     </details>
-    </div>
   </div>
 </section>
 

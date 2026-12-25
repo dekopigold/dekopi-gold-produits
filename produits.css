@@ -1,167 +1,62 @@
-/* Page Produits : mise en page de Fibonacci.
-   Une seule règle partout : 1, 2, 3, 5, 8, 13, 21, 34, 55, 89.
-   - ordinateur : grille de 13 colonnes. Chaque ligne fait 13 (8+5, 5+3+5 ou 13) et le haut du catalogue
-     est un vrai rectangle d'or : un carré de 8, un carré de 5, puis un rectangle de 5 × 3.
-   - tablette : deux cartes par ligne, 8+5 puis 5+8.
-   - téléphone : une colonne ; grande image aux rangs 1, 2, 3, 5, 8 et 13, vignette à côté du titre pour les autres.
-   - espaces et tailles de texte : en pixels, pris dans la même suite.
-   Couleurs, boutons et étiquettes de prix viennent de site.css. */
-.page-produits{--e1:8px;--e2:13px;--e3:21px;--e4:34px;--e5:55px;--e6:89px}
-.page-produits main .wrap{width:min(1280px,100% - 34px)}
-.page-produits ::selection{background:var(--or);color:var(--encre)}
-.page-produits main :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
-.page-produits .page-tete :focus-visible{outline-color:var(--or)}
+/* Page Produits : disposition des cartes selon la suite de Fibonacci (1, 2, 3, 5, 8, 13, 21).
+   Les cartes gardent le dessin de site.css ; ce fichier ne règle que leur place et leur largeur.
+   - ordinateur : 13 cartes en rangées de 1, 2, 3, 2, 3 et 2. Une rangée de 2 se partage en 8 et 5
+     (le nombre d'or) et le grand côté passe de gauche à droite. Une rangée de 3 : trois cartes égales.
+   - tablette : 1 carte, puis des paires 8 + 5 et 5 + 8.
+   - téléphone : une seule colonne, comme avant.
+   Une carte en plus : la mettre dans une rangée de 3, ou ajouter une paire « large » + « etroite ». */
+#produits .grille{gap:21px}
+#produits .carte{min-width:0}
 
-/* haut de page : texte 8, plan des catégories 5 */
-.page-produits .page-tete{padding:calc(var(--e4) + var(--tete)) 0 var(--e5)}
-.tete-or{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:var(--e5);align-items:center}
-.page-produits .page-tete h1{font-size:clamp(34px,5vw,55px)}
-.page-produits .page-tete p{margin-top:var(--e2);max-width:62ch}
-.page-produits .visite-lancer{margin-top:var(--e3)}
-.plan-or{position:relative;display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:13/8;border:1px solid rgba(249,193,107,.45)}
-.plan-or a{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--e1);text-decoration:none;color:#fff;font-size:13px;line-height:1.25;min-width:0;transition:background-color .2s,color .2s}
-.plan-or b{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1;font-size:21px}
-.plan-or .p8{grid-area:1/1/9/9;align-items:flex-end;padding:var(--e3);font-size:21px}
-.plan-or .p8 b{font-size:89px}
-.plan-or .p5{grid-area:1/9/6/14;padding:var(--e2);font-size:16px}
-.plan-or .p5 b{font-size:55px}
-.plan-or .p3{grid-area:6/11/9/14;justify-content:flex-start}
-.plan-or .p3 b{font-size:34px}
-.plan-or .p2{grid-area:7/9/9/11;padding:5px;justify-content:flex-start;align-items:flex-end}
-.plan-or a:hover,.plan-or a[aria-current="true"]{background:var(--or);color:var(--encre)}
-.plan-or svg{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
-.plan-or path{vector-effect:non-scaling-stroke}
-.plan-or .traits{stroke:rgba(249,193,107,.45);stroke-width:1}
-.plan-or .courbe{stroke:var(--or);stroke-width:2}
-
-/* sous 1081 px les petits carrés deviennent illisibles : les filtres suffisent */
-@media (max-width:1080px){
-  .tete-or{grid-template-columns:minmax(0,1fr)}
-  .plan-or{display:none}
+@media (min-width:641px){
+  /* 39 colonnes = 13 × 3 : 8/13 = 24, 5/13 = 15, un tiers = 13 */
+  #produits .grille{grid-template-columns:repeat(39,minmax(0,1fr));column-gap:0;margin-inline:-10.5px;grid-auto-flow:row}
+  #produits .carte{grid-column:span 13;margin-inline:10.5px}
+  #produits .carte-grande{grid-column:1/-1}
+  #produits .large{grid-column:span 24}
+  #produits .etroite{grid-column:span 15}
 }
 
-/* catalogue */
-.page-produits #produits{padding:var(--e4) 0 var(--e5)}
-.page-produits .filtres{gap:var(--e1);margin-bottom:var(--e3)}
-.page-produits .grille{--g:13px;position:relative;grid-template-columns:repeat(13,minmax(0,1fr));gap:var(--g);grid-auto-flow:row;container-type:inline-size}
-.page-produits .carte{grid-column:span 5;min-width:0}
-.page-produits .vignette.photo{position:relative;flex:none;overflow:hidden}
-.page-produits .vignette.photo>img:not(.sol-affiche){position:absolute;inset:0}
-.page-produits .carte .corps{padding:var(--e3);gap:var(--e1)}
-.page-produits .carte h3{font-size:21px;text-wrap:balance}
-.page-produits .carte .corps>p{font-size:14px;max-width:65ch}
-.page-produits .tag{font-size:13px}
-.page-produits .carte .btn{min-height:44px;align-items:center;text-align:center}
-.page-produits .parrain-tel{display:none}
-.page-produits .sag-phones{aspect-ratio:auto;height:100%}
-.page-produits .note{background:var(--brume);border-color:transparent;padding:var(--e2) var(--e3)}
-.page-produits .note p{color:var(--encre);font-size:14px;text-align:center}
-.page-produits .note:hover{transform:none;box-shadow:none}
-.spirale{display:none}
-
-@media (min-width:1081px){
-  /* --u : le côté d'une case, calculé sur la largeur de la page (13 cases et 12 espaces) */
-  .page-produits .carte{--u:calc((100cqw - 12*var(--g))/13)}
-  .page-produits .t8{grid-column:span 8}
-  .page-produits .t3{grid-column:span 3}
-  .page-produits .t13,.page-produits .note{grid-column:1/-1}
-  /* image de la carte étroite : elle prend toute la hauteur que le texte laisse libre */
-  .page-produits .t3 .vignette.photo{flex:1 0 auto}
-  .page-produits .t3 .corps{flex:none}
-  .page-produits .t3 .btn{padding-inline:8px}
-
-  [data-vue="tous"] .t8{grid-row:span 2;min-height:calc(8*var(--u) + 7*var(--g))}
-  [data-vue="tous"] .carre{min-height:calc(5*var(--u) + 4*var(--g))}
-  [data-vue="tous"] .couche{min-height:calc(3*var(--u) + 2*var(--g))}
-  /* le deuxième rectangle est en miroir : le carré de 8 passe à droite */
-  .page-produits [data-vue="tous"] #automatisation,.page-produits [data-vue="tous"] #laana{grid-column:1/span 5}
-  [data-vue="tous"] #automatisation{grid-row:5}
-  [data-vue="tous"] #laana{grid-row:6}
-  [data-vue="tous"] #site-vitrine{grid-column:6/span 8;grid-row:5/span 2}
-
-  /* carré de 8 : image en haut (5), texte en bas (3), lui-même partagé en 5 et 3 */
-  .page-produits [data-vue="tous"] .t8 .corps{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);grid-template-rows:auto auto 1fr;gap:var(--e1) var(--e4);padding:var(--e4);align-content:center}
-  .page-produits [data-vue="tous"] .t8 h3{font-size:34px;grid-column:1/-1}
-  [data-vue="tous"] .t8 .tag{grid-column:1/-1}
-  .page-produits [data-vue="tous"] .t8 .corps>p{grid-column:1;grid-row:3;font-size:16px}
-  .page-produits [data-vue="tous"] .t8 .corps>.prix{grid-column:2;grid-row:3;align-self:start;justify-self:stretch;margin:0}
-  [data-vue="tous"] .t8 .btn{grid-column:2;grid-row:3;align-self:end}
-
-  /* carré de 5 : la capture d'écran remplit le haut */
-  .page-produits [data-vue="tous"] .carre .vignette.photo{flex:1 0 calc(2*var(--u));aspect-ratio:auto}
-  .page-produits [data-vue="tous"] .carre .corps{flex:none}
-
-  /* rectangle de 5 × 3 : image 2, texte 3 */
-  [data-vue="tous"] .couche{flex-direction:row}
-  .page-produits [data-vue="tous"] .couche .vignette.photo{flex:0 0 38.2%;aspect-ratio:auto}
-  .page-produits [data-vue="tous"] .couche .corps{padding:var(--e2) var(--e3);justify-content:center;min-width:0}
-  .page-produits [data-vue="tous"] .couche .corps>p{flex:none}
-
-  /* 13 : image 5, texte 8 */
-  .page-produits [data-vue="tous"] .t13,.page-produits .carte[data-l="13"]{flex-direction:row}
-  .page-produits [data-vue="tous"] .t13 .vignette.photo{flex:0 0 38.2%}
-  .page-produits [data-vue="tous"] .t13 .corps{padding:var(--e4);justify-content:center}
-  .page-produits [data-vue="tous"] .t13 h3{font-size:34px}
-  .page-produits [data-vue="tous"] .t13 .corps>p{flex:none;font-size:16px}
-  .page-produits [data-vue="tous"] .t13 .btn{align-self:flex-start;padding-inline:34px}
-  [data-vue="tous"] .t13 .duo-btn{align-self:flex-start}
-
-  /* catégorie choisie : produits.js écrit la largeur de chaque carte dans data-l */
-  .page-produits .grille:not([data-vue="tous"]) .carte[data-l="3"]{grid-column:span 3}
-  .page-produits .grille:not([data-vue="tous"]) .carte[data-l="5"]{grid-column:span 5}
-  .page-produits .grille:not([data-vue="tous"]) .carte[data-l="8"]{grid-column:span 8}
-  .page-produits .grille:not([data-vue="tous"]) .carte[data-l="13"]{grid-column:1/-1}
-
-  /* la spirale se trace une fois sur le premier rectangle, puis s'efface (produits.js) */
-  .spirale.trace{display:block;position:absolute;z-index:4;top:0;left:0;width:100%;height:calc(8*(100cqw - 12*var(--g))/13 + 7*var(--g));fill:none;stroke:var(--or);stroke-width:.06;stroke-linecap:round;pointer-events:none;animation:spirale-fin .8s ease-in 2.1s both}
-  .spirale path{stroke-dasharray:1;animation:spirale-trace 2.1s cubic-bezier(.3,0,.2,1) both}
-  @keyframes spirale-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-  @keyframes spirale-fin{to{opacity:0}}
+/* rangée de 1 : image 8, texte 5 */
+@media (min-width:821px){
+  #produits [data-vue="tous"] .carte-grande .vignette.photo{flex:0 0 61.8%}
 }
 
-@media (min-width:641px) and (max-width:1080px){
-  .page-produits .note{grid-column:1/-1}
-  .page-produits [data-vue="tous"] article:first-of-type{grid-column:1/-1}
-  .page-produits [data-vue="tous"] article:nth-of-type(4n+2),.page-produits [data-vue="tous"] article:nth-of-type(4n+5){grid-column:span 8}
-  .page-produits .carte[data-m="8"]{grid-column:span 8}
-  .page-produits .carte[data-m="5"]{grid-column:span 5}
-  .page-produits .carte[data-m="13"]{grid-column:1/-1}
-  /* les deux images d'une ligne ont la même hauteur que la plus large */
-  .page-produits .vignette.photo{flex:1 0 auto}
-  .page-produits .carte .corps{flex:none}
+@media (min-width:1001px){
+  /* rangées de 2 : même dessin, texte un peu plus grand que dans les rangées de 3 */
+  #produits [data-vue="tous"] :is(.large,.etroite) h3,#produits :is([data-l="24"],[data-l="15"]) h3{font-size:1.5rem}
+  #produits [data-vue="tous"] :is(.large,.etroite) .corps>p,#produits :is([data-l="24"],[data-l="15"]) .corps>p{font-size:1rem}
+  /* carte de 8 : prix à gauche et bouton à droite, pour finir à la même hauteur que sa voisine de 5 */
+  #produits [data-vue="tous"] .large .corps,#produits [data-l="24"] .corps{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);column-gap:21px;grid-template-rows:auto auto 1fr;align-items:center}
+  #produits [data-vue="tous"] .large .corps>:is(.tag,h3,p),#produits [data-l="24"] .corps>:is(.tag,h3,p){grid-column:1/-1;align-self:start}
+  #produits [data-vue="tous"] .large .corps>p,#produits [data-l="24"] .corps>p{margin-bottom:8px}
+  #produits [data-vue="tous"] .large .corps>.prix,#produits [data-l="24"] .corps>.prix{grid-column:1;justify-self:start;align-self:center;margin:0}
+  #produits [data-vue="tous"] .large .corps>:is(.btn,.duo-btn),#produits [data-l="24"] .corps>:is(.btn,.duo-btn){grid-column:2;margin:0}
+  #produits [data-vue="tous"] .large .corps>.btn,#produits [data-l="24"] .corps>.btn{grid-row:4/span 2;align-self:center}
+  #produits [data-vue="tous"] .large .corps>.prix:not(.prix-an):has(+.btn),#produits [data-l="24"] .corps>.prix:not(.prix-an):has(+.btn){grid-row:4/span 2}
+  #produits [data-vue="tous"] .large .corps>.btn:has(+.duo-btn),#produits [data-l="24"] .corps>.btn:has(+.duo-btn){grid-row:4}
+
+  /* catégorie choisie : produits.js écrit la largeur dans data-l */
+  #produits .carte[data-l="24"]{grid-column:span 24}
+  #produits .carte[data-l="15"]{grid-column:span 15}
+  #produits .carte[data-l="13"]{grid-column:span 13}
+  #produits .carte[data-l="39"]{grid-column:1/-1}
 }
 
-@media (max-width:640px){
-  .page-produits .page-tete{padding-bottom:var(--e4)}
-  .page-produits .grille{grid-template-columns:minmax(0,1fr);gap:var(--e3)}
-  .page-produits .carte{grid-column:1/-1}
-  .page-produits .carte .corps{padding:var(--e3) var(--e2) var(--e2)}
-  .page-produits .carte .corps>p{font-size:15px}
-  /* rangs hors de la suite : vignette (38 %) à côté du titre et du prix, texte et bouton dessous */
-  .compacte{padding:var(--e2)}
-  .page-produits .carte.compacte{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto auto 1fr;column-gap:var(--e2);align-items:start}
-  .page-produits .carte.compacte[hidden]{display:none}
-  .page-produits .compacte .vignette.photo{grid-column:1;grid-row:1/span 3;aspect-ratio:1;border-radius:8px}
-  .page-produits .compacte .corps{display:contents}
-  .page-produits .compacte .corps>.tag,.page-produits .compacte .corps>h3{grid-column:2}
-  .page-produits .compacte .corps>p,.page-produits .compacte .corps>.btn{grid-column:1/-1}
-  .page-produits .compacte .corps>.prix{grid-column:2;grid-row:3}
-  .page-produits .compacte .corps>h3{margin-top:5px;font-size:19px}
-  .page-produits .compacte .corps>p{margin-top:var(--e2)}
-  .page-produits .compacte .corps>.btn{margin-top:var(--e2)}
-  .compacte .parrain,.compacte .sol-badge{display:none}
-  .page-produits .compacte .parrain-tel{display:inline-flex}
+@media (min-width:641px) and (max-width:1000px){
+  #produits [data-vue="tous"] article:nth-of-type(4n+2),#produits [data-vue="tous"] article:nth-of-type(4n+5){grid-column:span 24}
+  #produits [data-vue="tous"] article:nth-of-type(4n+3),#produits [data-vue="tous"] article:nth-of-type(4n+4){grid-column:span 15}
+  #produits .carte[data-m="24"]{grid-column:span 24}
+  #produits .carte[data-m="15"]{grid-column:span 15}
+  #produits .carte[data-m="39"]{grid-column:1/-1}
 }
 
-/* avis Google et questions : 13, puis 5 + 8 */
-.page-produits .avis-google{padding:0 0 var(--e5)}
-.page-produits .avis-google-boite{max-width:none;padding:var(--e3) var(--e4);border:1px solid var(--or);gap:var(--e3)}
-.page-produits .faq{padding:var(--e4) 0 var(--e6)}
-.page-produits .faq .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:var(--e3) var(--e5)}
-.page-produits .faq h2{font-size:clamp(27px,3.4vw,34px);margin:0}
-.page-produits .faq details{max-width:none;margin-bottom:var(--e1)}
-.page-produits .faq details p{max-width:70ch}
-@media (max-width:820px){
-  .page-produits .faq .wrap{grid-template-columns:minmax(0,1fr)}
-  .page-produits .avis-google-boite{padding:var(--e3)}
-}
+/* une catégorie choisie : la carte de tête reprend la forme des autres */
+#produits .grille:not([data-vue="tous"]) .carte-grande{flex-direction:column}
+#produits .grille:not([data-vue="tous"]) .carte-grande .vignette.photo{flex:none;width:100%}
+#produits .grille:not([data-vue="tous"]) .carte-grande .corps{padding:20px;gap:8px;justify-content:flex-start}
+#produits .grille:not([data-vue="tous"]) .carte-grande h3{font-size:1.25rem}
+#produits .grille:not([data-vue="tous"]) .carte-grande p{font-size:.9rem;flex:1}
+
+/* petits téléphones : la carte ne dépasse plus de l'écran (310 px au minimum avant) */
+@media (max-width:640px){#produits .grille{grid-template-columns:minmax(0,1fr)}}
