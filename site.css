@@ -407,6 +407,8 @@ div.sag-phones>img.tel:nth-child(3){left:67.083%;top:13.333%}
 .etapes-courtes b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--or);color:var(--encre);font-size:.9rem}
 .etapes-courtes p{font-size:.92rem;color:var(--muted)}
 #besoin{padding:40px 0 64px}
+/* accueil : le formulaire est dans la section des prix, entre « Voir les sites livrés » et la maintenance */
+.tarifs #besoin{padding:clamp(24px,4vw,40px) 0 clamp(8px,1.6vw,16px)}
 details.formulaire summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;background:var(--blanc);border:1px solid var(--lait);border-radius:var(--rayon);font-weight:600}
 details.formulaire summary::-webkit-details-marker{display:none}
 details.formulaire summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--violet);flex:none}
