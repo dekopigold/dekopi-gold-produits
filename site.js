@@ -2,7 +2,7 @@
 (function(){
   var ANCIENNES = {
     "#produits":"produits.html", "#recommandes":"recommandes.html", "#realisations":"realisations.html",
-    "#temoignages":"realisations.html#temoignages", "#commande":"contact.html#commande", "#besoin":"contact.html#besoin",
+    "#temoignages":"realisations.html#temoignages", "#commande":"contact.html#commande",
     "#apropos":"a-propos.html#apropos", "#preuves":"a-propos.html#preuves"
   };
   var cible = ANCIENNES[location.hash];
