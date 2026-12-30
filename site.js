@@ -39,7 +39,9 @@
     document.querySelectorAll("[data-ph-fr]").forEach(function(el){
       el.placeholder = el.getAttribute("data-ph-"+lang);
     });
-    document.getElementById("lang").textContent = lang==="fr" ? "EN" : "FR";
+    var bl = document.getElementById("lang");
+    bl.textContent = lang==="fr" ? "EN" : "FR";
+    bl.setAttribute("aria-label", bl.textContent + ", changer de langue / switch language");
     var titre = document.documentElement.getAttribute("data-title-"+lang);
     if(titre) document.title = titre;
   }
